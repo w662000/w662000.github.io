@@ -290,14 +290,14 @@ setx /M HERMES_BIN + 全套 env（含 HERMES_HOME）
     
     <article class="post-card post-card--list">
   <div class="post-card__body">
-    <a href="/post/2026-08-14-techpoint-用户级-skill-清单-v1-1-_-workbuddy_skills/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">技术点 · 用户级 Skill 清单 v1.1（~_.workbuddy_skills）</h3>
+    <a href="/post/2026-08-14-techpoint-用户级-skill-清单-v1-3-_-workbuddy_skills/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">技术点 · 用户级 Skill 清单 v1.3（~_.workbuddy_skills）</h3>
     </a>
-    <a href="/post/2026-08-14-techpoint-用户级-skill-清单-v1-1-_-workbuddy_skills/" class="post-card__excerpt clamp-2">
-      v1.1 要解决：基线版只凭 agent_created: true 判定共建 skill，漏掉了用户确认参与制定但未打标的 3 个 skill。
+    <a href="/post/2026-08-14-techpoint-用户级-skill-清单-v1-3-_-workbuddy_skills/" class="post-card__excerpt clamp-2">
+      v1.3 要解决：把手动补进的 9 个 skill 永久化，并增加触发词信息，让清单真正反映 skill 的调用入口。
 选型结论：
 
-判定标准升级：agent_created=true 自动检测 + 用户手...
+永久化 agent_created：把 9 个手动补进 skill 的 SKILL.md 写入 ag...
     </a>
     <div class="post-card__meta meta-text">
       2026-08-17
@@ -310,14 +310,14 @@ setx /M HERMES_BIN + 全套 env（含 HERMES_HOME）
     
     <article class="post-card post-card--list">
   <div class="post-card__body">
-    <a href="/post/2026-08-14-techpoint-用户级-skill-清单-_-workbuddy_skills/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">技术点 · 用户级 Skill 清单（~_.workbuddy_skills）</h3>
+    <a href="/post/2026-08-14-techpoint-用户级-skill-清单-v1-4-_-workbuddy_skills/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">技术点 · 用户级 Skill 清单 v1.4（~_.workbuddy_skills）</h3>
     </a>
-    <a href="/post/2026-08-14-techpoint-用户级-skill-清单-_-workbuddy_skills/" class="post-card__excerpt clamp-2">
-      本项目要解决：清晰盘点 ~/.workbuddy/skills 目录下到底有多少个用户级 skill，其中哪些是模型与用户共建的，哪些来自市场/预装/第三方。
+    <a href="/post/2026-08-14-techpoint-用户级-skill-清单-v1-4-_-workbuddy_skills/" class="post-card__excerpt clamp-2">
+      v1.4 要解决：agent-reach skill 目录已被删除，清单仍将其列为「我参与制定」，造成脏数据；同时 cangjie-skill 财富自由系列存在磁盘双份，需标记重复。
 选型结论：
 
-扫描对象：~/.workbuddy/skills/ 下所有 ...
+删除失效 skill：移除 agen...
     </a>
     <div class="post-card__meta meta-text">
       2026-08-17
@@ -379,10 +379,10 @@ setx /M HERMES_BIN + 全套 env（含 HERMES_HOME）
     
     <article class="post-card post-card--list">
   <div class="post-card__body">
-    <a href="/post/2026-07-23-techpoint-hermes-windows/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">技术点 · hermes-windows</h3>
+    <a href="/post/2026-07-21-techpoint-hermes-docker/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">技术点 · hermes-docker</h3>
     </a>
-    <a href="/post/2026-07-23-techpoint-hermes-windows/" class="post-card__excerpt clamp-2">
+    <a href="/post/2026-07-21-techpoint-hermes-docker/" class="post-card__excerpt clamp-2">
       选型项
 选定
 落选
@@ -391,10 +391,14 @@ setx /M HERMES_BIN + 全套 env（含 HERMES_HOME）
 
 
 
-运行形态
-Windows 原生进程（agent + WebUI 各跑进程）
-保留 Docker 容器
-容器停了很麻烦；原生进程下 localhost 即宿主机，三端发布链路更顺；保留 Docker 作...
+部署形态
+双容器（WebUI + Agent gateway）
+单容器塞两个进程
+官方支持路径；两者依赖差异大，混装易互相污染（T1）
+
+
+容器间通信
+Docker bridge 网络 + HTTP ...
     </a>
     <div class="post-card__meta meta-text">
       2026-08-17
