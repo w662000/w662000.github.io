@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+
+<link rel="stylesheet" href="/styles/base.css">
+<link rel="stylesheet" href="/styles/layout.css">
+<link rel="stylesheet" href="/styles/components.css">
+<link rel="stylesheet" href="/styles/article.css">
+<link rel="stylesheet" href="/styles/pages.css">
+<link rel="stylesheet" href="/styles/comments.css">
+<link rel="stylesheet" href="/styles/utilities.css">
+<link rel="stylesheet" href="/styles/responsive.css">
+
+
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+
+
+<style>:root { --heatmap-color: #39d353; }</style>
+
+
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('flavor-theme');
+      var theme = saved || 'dark';
+      if (theme === 'light') {
+        document.documentElement.classList.add('theme-light');
+      }
+    } catch (e) { }
+  })();
+</script>
+  <meta name="generator" content="Gridea Pro 0.0.0-dev">
+  <title>多 Agent 工作日志 · 2026-12-04 | W662000&#39;s Blog</title>
+  
+<meta property="og:title" content="多 Agent 工作日志 · 2026-12-04" />
+<meta property="og:type" content="article" />
+
+
+<meta name="description" content="每日工作总结 · 2026-12-04 说明：2026-12-04 当晚 23:30 的总结任务未产出（_dailylog/ 无 12-04 三轴稿，记忆目录也无 12-04.md），本篇于 12-05 上午由兜底任务依据当日 12 个会话目录中的 15 份进度文件重建。当天主线是「github-project-finder 一天连跑 6 轮回归测试」。 一、今日完成&amp;hellip;">
+<link rel="canonical" href="https://towertop.kdns.fr/post/261204多Agent工作日志/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"多 Agent 工作日志 · 2026-12-04","url":"https://towertop.kdns.fr/post/261204多Agent工作日志/","description":"每日工作总结 · 2026-12-04 说明：2026-12-04 当晚 23:30 的总结任务未产出（_dailylog/ 无 12-04 三轴稿，记忆目录也无 12-04.md），本篇于 12-05 上午由兜底任务依据当日 12 个会话目录中的 15 份进度文件重建。当天主线是「github-project-finder 一天连跑 6 轮回归测试」。 一、今日完成\u0026hellip;","datePublished":"2026-12-05T11:10:27+08:00","dateModified":"2026-12-05T11:10:27+08:00","author":{"@type":"Person","name":"W662000's Blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"W662000's Blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://towertop.kdns.fr","name":"W662000's Blog","position":1},{"@type":"ListItem","item":"https://towertop.kdns.fr/post/261204多Agent工作日志/","name":"多 Agent 工作日志 · 2026-12-04","position":2}]}</script>
+<meta property="og:title" content="多 Agent 工作日志 · 2026-12-04">
+<meta property="og:description" content="每日工作总结 · 2026-12-04 说明：2026-12-04 当晚 23:30 的总结任务未产出（_dailylog/ 无 12-04 三轴稿，记忆目录也无 12-04.md），本篇于 12-05 上午由兜底任务依据当日 12 个会话目录中的 15 份进度文件重建。当天主线是「github-project-finder 一天连跑 6 轮回归测试」。 一、今日完成&amp;hellip;">
+<meta property="og:url" content="https://towertop.kdns.fr/post/261204多Agent工作日志/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="W662000's Blog">
+<meta property="og:image" content="/images/avatar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://towertop.kdns.fr/post/261204多Agent工作日志/">
+<meta name="twitter:title" content="多 Agent 工作日志 · 2026-12-04">
+<meta name="twitter:description" content="每日工作总结 · 2026-12-04 说明：2026-12-04 当晚 23:30 的总结任务未产出（_dailylog/ 无 12-04 三轴稿，记忆目录也无 12-04.md），本篇于 12-05 上午由兜底任务依据当日 12 个会话目录中的 15 份进度文件重建。当天主线是「github-project-finder 一天连跑 6 轮回归测试」。 一、今日完成&amp;hellip;">
+<meta name="twitter:image" content="/images/avatar.png">
+</head>
+<body class="flavor-theme">
+
+  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <div class="top-bar">
+
+      
+      <div class="top-bar__left">
+        
+        <a href="https://towertop.kdns.fr" class="site-avatar-link" aria-label="返回首页">
+          <img class="site-avatar" src="/images/avatar.png" alt="W662000&#39;s Blog" />
+        </a>
+        
+        <a href="https://towertop.kdns.fr" class="site-name-link">W662000&#39;s Blog</a>
+      </div>
+
+      
+      <nav class="top-bar__nav" id="sectionBar">
+        
+        
+        <a class="nav-item" href="/">首页</a>
+        
+        <a class="nav-item" href="/post">博客</a>
+        
+        <a class="nav-item" href="/memos">闪念</a>
+        
+        <a class="nav-item" href="/daily-note-blog/">归档</a>
+        
+        <a class="nav-item" href="/tags">标签</a>
+        
+        <a class="nav-item" href="/links">友链</a>
+        
+        <a class="nav-item" href="/post/about">关于</a>
+        
+        
+      </nav>
+
+      
+      <div class="top-bar__right">
+        <button class="btn-icon btn-search search-btn" id="btnSearch" type="button" aria-label="搜索">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="btn-icon theme-toggle theme-toggle-sun" id="themeToggleSun" type="button"
+          aria-label="切换到浅色模式">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 1C12.5523 1 13 1.44772 13 2V4C13 4.55228 12.5523 5 12 5C11.4477 5 11 4.55228 11 4V2C11 1.44772 11.4477 1 12 1Z"></path>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12ZM12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9Z"></path>
+            <path d="M13 20C13 19.4477 12.5523 19 12 19C11.4477 19 11 19.4477 11 20V22C11 22.5523 11.4477 23 12 23C12.5523 23 13 22.5523 13 22V20Z"></path>
+            <path d="M4.22282 4.22289C4.61335 3.83236 5.24651 3.83236 5.63704 4.22289L7.04704 5.63289C7.43756 6.02341 7.43756 6.65658 7.04704 7.0471C6.65651 7.43762 6.02335 7.43762 5.63283 7.0471L4.22282 5.6371C3.8323 5.24658 3.8323 4.61341 4.22282 4.22289Z"></path>
+            <path d="M18.367 16.9529C17.9765 16.5623 17.3433 16.5623 16.9528 16.9529C16.5623 17.3434 16.5623 17.9766 16.9528 18.3671L18.3628 19.7771C18.7533 20.1676 19.3865 20.1676 19.777 19.7771C20.1675 19.3866 20.1675 18.7534 19.777 18.3629L18.367 16.9529Z"></path>
+            <path d="M1 12C1 11.4477 1.44772 11 2 11H4C4.55228 11 5 11.4477 5 12C5 12.5523 4.55228 13 4 13H2C1.44772 13 1 12.5523 1 12Z"></path>
+            <path d="M20 11C19.4477 11 19 11.4477 19 12C19 12.5523 19.4477 13 20 13H22C22.5523 13 23 12.5523 23 12C23 11.4477 22.5523 11 22 11H20Z"></path>
+            <path d="M7.04704 16.9529C7.43756 17.3434 7.43756 17.9766 7.04704 18.3671L5.63704 19.7771C5.24651 20.1676 4.61335 20.1676 4.22282 19.7771C3.8323 19.3866 3.8323 18.7534 4.22283 18.3629L5.63283 16.9529C6.02335 16.5623 6.65651 16.5623 7.04704 16.9529Z"></path>
+            <path d="M19.777 5.6371C20.1675 5.24657 20.1675 4.61341 19.777 4.22289C19.3865 3.83236 18.7533 3.83236 18.3628 4.22289L16.9528 5.63289C16.5623 6.02341 16.5623 6.65658 16.9528 7.0471C17.3433 7.43762 17.9765 7.43762 18.367 7.0471L19.777 5.6371Z"></path>
+          </svg>
+        </button>
+        <button class="btn-icon theme-toggle theme-toggle-moon" id="themeToggleMoon" type="button"
+          aria-label="切换到深色模式">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C10.0222 2 8.08879 2.58649 6.4443 3.6853C4.79981 4.78412 3.51809 6.3459 2.76121 8.17317C2.00433 10.0004 1.8063 12.0111 2.19215 13.9509C2.578 15.8907 3.53041 17.6725 4.92894 19.0711C6.32746 20.4696 8.10929 21.422 10.0491 21.8079C11.9889 22.1937 13.9996 21.9957 15.8268 21.2388C17.6541 20.4819 19.2159 19.2002 20.3147 17.5557C21.4135 15.9112 22 13.9778 22 12C22 11.5955 21.7564 11.2309 21.3827 11.0761C21.009 10.9213 20.5789 11.0069 20.2929 11.2929C19.287 12.2988 17.9226 12.864 16.5 12.864C15.0774 12.864 13.713 12.2988 12.7071 11.2929C11.7012 10.287 11.136 8.92261 11.136 7.5C11.136 6.07739 11.7012 4.71304 12.7071 3.70711C12.9931 3.42111 13.0787 2.99099 12.9239 2.61732C12.7691 2.24364 12.4045 2 12 2ZM7.55544 5.34824C8.27036 4.87055 9.05353 4.51389 9.87357 4.28778C9.39271 5.27979 9.13604 6.37666 9.13604 7.5C9.13604 9.45304 9.91189 11.3261 11.2929 12.7071C12.6739 14.0881 14.547 14.864 16.5 14.864C17.6233 14.864 18.7202 14.6073 19.7122 14.1264C19.4861 14.9465 19.1295 15.7296 18.6518 16.4446C17.7727 17.7602 16.5233 18.7855 15.0615 19.391C13.5997 19.9965 11.9911 20.155 10.4393 19.8463C8.88743 19.5376 7.46197 18.7757 6.34315 17.6569C5.21447 16.538 4.4624 15.1126 4.15372 13.5607C3.84504 12.0089 4.00347 10.4003 4.60897 8.93853C5.21447 7.47672 6.23985 6.22729 7.55544 5.34824Z"></path>
+            <path d="M19 2C19.5523 2 20 2.44772 20 3V4H21C21.5523 4 22 4.44772 22 5C22 5.55228 21.5523 6 21 6H20V7C20 7.55228 19.5523 8 19 8C18.4477 8 18 7.55228 18 7V6H17C16.4477 6 16 5.55228 16 5C16 4.44772 16.4477 4 17 4H18V3C18 2.44772 18.4477 2 19 2Z"></path>
+          </svg>
+        </button>
+        <button class="btn-icon btn-nav-toggle mobile-only" id="btnNavToggle" type="button" aria-label="切换导航">
+          <div class="hamburger" id="hamburger">
+            <span class="hamburger__line hamburger__line--top"></span>
+            <span class="hamburger__line hamburger__line--bottom"></span>
+          </div>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+
+<div class="header-spacer"></div>
+
+<script>
+(function(){
+  var btn = document.getElementById('btnNavToggle');
+  var nav = document.getElementById('sectionBar');
+  var hamburger = document.getElementById('hamburger');
+  if (btn && nav) {
+    btn.addEventListener('click', function(){
+      nav.classList.toggle('top-bar__nav--open');
+      if (hamburger) hamburger.classList.toggle('is-active');
+    });
+    nav.querySelectorAll('.nav-item').forEach(function(item){
+      item.addEventListener('click', function(){
+        nav.classList.remove('top-bar__nav--open');
+        if (hamburger) hamburger.classList.remove('is-active');
+      });
+    });
+  }
+
+  var root = document.documentElement;
+  var applyTheme = function(theme, persist){
+    if (theme === 'light') {
+      root.classList.add('theme-light');
+    } else {
+      root.classList.remove('theme-light');
+    }
+    if (persist) {
+      try { localStorage.setItem('flavor-theme', theme); } catch (e) {}
+    }
+  };
+  document.querySelectorAll('.theme-toggle').forEach(function(el){
+    el.addEventListener('click', function(){
+      applyTheme(root.classList.contains('theme-light') ? 'dark' : 'light', true);
+    });
+  });
+})();
+</script>
+
+  <main class="site-main" role="main">
+    
+<article class="article-container">
+  <header class="article-header">
+    <h1 class="article-title">多 Agent 工作日志 · 2026-12-04</h1>
+    <div class="article-meta">
+      
+      <span class="article-meta__item">2026-12-05</span>
+      
+      <span class="article-meta__sep">·</span>
+      <span class="article-meta__item">10 分钟阅读</span>
+      
+    </div>
+    
+    <div class="article-header__tags">
+      
+      <a href="/tag/workbuddy/" class="tag-pill tag-pill--sm">workbuddy</a>
+      
+      <a href="/tag/3axis/" class="tag-pill tag-pill--sm">3axis</a>
+      
+    </div>
+    
+  </header>
+
+  
+
+  <div class="article-content">
+    <h1 id="--2026-12-04">每日工作总结 · 2026-12-04</h1>
+<blockquote>
+<p>说明：2026-12-04 当晚 23:30 的总结任务未产出（<code>_dailylog/</code> 无 12-04 三轴稿，记忆目录也无 12-04.md），本篇于 12-05 上午由兜底任务依据当日 12 个会话目录中的 15 份进度文件重建。当天主线是「github-project-finder 一天连跑 6 轮回归测试」。</p>
+</blockquote>
+<h2 id="heading">一、今日完成事项</h2>
+<p><strong>主线一：github-project-finder 从 v1.4 一路测到 v2.2.0（全天 6 轮）</strong></p>
+<ol>
+<li>上午先用 v1.4 跑中英文各 5 例回归，10 条全部跑通，抓到 9 个问题：最狠的是「SearXNG 搜到的仓库被丢掉」（代码先算结果表、后写入候选池，顺序反了），其次是兜底路径绕过所有过滤、表头宣称的星数门槛和实际过滤门槛对不上、单字中文关键词全丢。</li>
+<li>改用 v1.5 复测同一批用例，逐条核对 9 个 bug 的修复状态：修好 4 个（表头门槛、中文覆盖虚高、文档额度声明等），2 个未修（放宽触发取决于 <code>--top</code>、BRIDGE 表外词静默忽略），1 个修出反向问题（单字中文从「全判强」变成直接退出、提示「过滤泛词后没有实义词」更容易误导）。</li>
+<li>下午连做 v1.6、v1.8.1/v1.9.1、v2.1.0、v2.2.0 四轮。关键进展：
+<ul>
+<li>v1.6：<code>tui file manager</code> 从原来第 7 名跃到 yazi 第 1，六个结果全是真 TUI 文件管理器——这是当天最明显的一次质量提升。</li>
+<li>v1.6 同时暴露两个「宣称修好实际没修好」的：SearXNG 结果打印「降档保留」但下一行 <code>continue</code> 把项目丢了（日志说保留、实际扔掉），以及「管理」意图降档只写在中文词覆盖逻辑里、bridge 那条路完全没写，导致纯阅读器 koreader 靠 bridge 拿到 93 分排第一。</li>
+<li>v1.9.1 为了修中文「房源→机房源流」的子串误判，把中文词边界改得极严，结果「闲鱼多任务」里的「闲鱼」都判不出来，<code>闲鱼 监控</code> 的头号正确结果 ai-goofish-monitor 反而掉到第 6 判「中」。这是当天影响最大的一个 bug（P0）。</li>
+<li>v2.2.0 改成「实体词必需 + 动作词全命中」双门槛后，「服务器 监控」的假强消失，beszel / nezha 回到前二。</li>
+</ul>
+</li>
+<li><strong>反复踩到同一个工程坑</strong>：<code>Skill</code> 工具会自动加载 <code>github-project-finder_bak_20261204_1405</code>、<code>_bak_20261204_1440_v2.0</code> 这些备份目录里的旧 SKILL.md（备份目录没把 SKILL.md 改名为 <code>.bak</code>），导致「说是 v1.9.1 / v2.2.0，实际读的是 v1.8.1 文档」。当天测试一律绕过 Skill 工具、直接指定正式版 <code>scripts/find.py</code> 路径。</li>
+<li>附带一条操作教训：连续跑 4 个中文用例就会打满共享 token 的 30 次/分钟额度（中文桥接 + 元数据消耗更重），后面用例撞 403/429。脚本的限流保护本身是对的（exit 3、不输出残缺结果、自动退避 1.9s 恢复），够用但要留 60–90 秒间隔。</li>
+</ol>
+<p><strong>主线二：跨 agent 会话工具补齐</strong></p>
+<ol start="6">
+<li>新建 <code>agent-session-reader</code> skill：此前 <code>agent-session-id</code> 只能拿会话 ID 不能读正文，这次能按 ID 读 8 个 agent 的会话内容，8/8 实测通过。过程中修了一个真 bug——Loomy 的 <code>part</code> 表没有 <code>sequence</code> 列（只有 <code>time_created</code>），跟 ZCode 不同构，首轮直接报 <code>no such column: sequence</code>，改成按时间排序后通过。</li>
+<li>随后把豆包也纳入，扩到 9 端：豆包会话归档在 <code>D:/workspace/doubao/&lt;日期&gt;/&lt;会话ID&gt;/</code>（计划任务每 15 分钟刷新），实测短会话 8 条、长会话 17 条都能读出。9 端脚本 SHA256 完全一致，绿灯闸 9/9 通过。</li>
+<li>另外整理了一份「教新模型用 agent-session-id」的教学文本，内容包括：完整 36 位 UUID 不能截短、8 个 agent 代号对照、尾标格式、以及这个 skill 只能读「最近更新的 ID」、读不了指定 ID 正文的诚实边界。</li>
+</ol>
+<p><strong>主线三：SenseNova 双雷达报告</strong></p>
+<ol start="9">
+<li>把测速雷达 336 轮历史 + 限速雷达第 7 轮 + 一次官方 API 轻量拉取三方交叉，结论很直接：<strong>当下 SenseNova 没有一个模型稳定可用</strong>，根因是账号级 TPM 配额被打满（<code>RateLimitExceeded.EndpointTPMExceeded</code>），换模型解决不了。</li>
+<li>历史最好的两个：sensenova-6.8-flash-lite 真实请求成功率 77.6%（10–11 月数据）、GLM-5.2 61.1%（已下架）。Kimi-K3 的 72 轮全失败是因为温度参数硬约束（必须 <code>temperature=1</code>），不是限流。</li>
+<li>重新拉了官方免费清单：6 个模型全部在 <code>tokenplan</code> 公测免费档，其中 <code>sensenova-u1.6-lite</code>（文生图）是本地 models.json 还没登记的新模型；本地还挂着一个 <code>deepseek-v4-flash</code>，跟官方现在的 <code>deepseek-flash</code> id 对不上，需要确认是否已失效。</li>
+</ol>
+<p><strong>主线四：零散但实用的几件事</strong></p>
+<ol start="12">
+<li>YouTube 逐字稿 + 日本签证优劣分析：提取了「日本社會華人的困境」71 分钟视频的 533 段逐字稿（58991 字节），并对视频里提到的签证说法逐条核实。几条重要纠正：经管签证资本金 500 万→3000 万日元属实（2025-10-16 施行）；但「须雇 2 名以上正式社员」是错的，官方是「至少 1 名」；「永住每年在日超 180 天」查不到官方依据，疑为中介口径。</li>
+<li>Loomy 配置修复：先后解决了三件事——dots 模型 provider 丢失（从 capture-bak 逐字复用写回）、启动弹窗「配置损坏」（真因是 21:19 写入的 <code>custom-nvidia-nim</code> provider 完全不符合 Loomy schema，把 <code>modelProviders</code> 改回 <code>[]</code> 后校验通过）、NVIDIA NIM 按 schema 重做并恢复 <code>[NVIDIA NIM]</code> 前缀名。最后用户确认「都有了」，闭环。</li>
+<li>顺手把 dots 补进了 Loomy 的可见模型列表——搞清了 Loomy 模型列表读的是 <code>~/.loomy/config.json</code> 的 <code>modelProviders</code>，而不是 harness 的 <code>opencode.json</code>，这是之前 dots 在 UI 里看不到的根因。</li>
+</ol>
+<h2 id="--">二、关键决策 / 注意事项</h2>
+<ol>
+<li><strong>中文词边界不能一刀切严控</strong>。v1.9.1 为了修「房源→机房」子串误判，要求词前后必须是非中文字符，结果正常连写中文（「闲鱼多任务」「实时监控面板」）全部判不出主体词，中文垂类相关性集体降级。这是一个典型的「过度纠正」，后续修 bug 要先想清楚误伤面。</li>
+<li><strong>备份目录必须把 SKILL.md 改名为 <code>.bak</code></strong>，否则 Skill 工具会把备份当 skill 加载。当天连续 4 轮都栽在这一点上，最后只能手写绝对路径绕开。这是环境层的坑，不改代码解决不了。</li>
+<li><strong>日志说「保留」不等于真保留</strong>。v1.6 的 BUG A 是典型的「打印了保留文案，下一行 continue 就丢了」，看日志永远发现不了，必须查 JSON 结果里到底有没有这条。验证以结构化输出为准，不以日志为准。</li>
+<li><strong>多雷达 + 官方 API 三方交叉比单看一个雷达可靠</strong>。SenseNova 的结论之所以站得住，是因为测速雷达、限速雷达、单次实请求三个独立证据都指向 TPM 配额耗尽。</li>
+<li><strong>不为了让结果好看去改基准</strong>。github-project-finder 测试全程只读、没动正式代码（除了各版本作者自己更新）；SenseNova 只发 1 次 chat 请求验证，没做多模型连发轰炸，避免污染诊断。</li>
+<li><strong>Loomy 的密钥不写明文</strong>。Loomy 用 Electron <code>safeStorage</code>（Windows 上是 DPAPI + AES-GCM）落 <code>~/.loomy/secrets/&lt;id&gt;.enc</code>，provider 里只写 <code>credentialRef</code>。这次照这个机制做，没图省事塞 <code>apiKey</code> 字段（塞了会校验失败——就是那个「配置损坏」弹窗的来源）。</li>
+<li><strong>YouTube 官网 DOM 又变了</strong>。旧选择器 <code>engagement-panel-searchable-transcript</code> / <code>ytd-transcript-segment-renderer</code> 已失效，现在是 <code>PAmodern_transcript_view</code> + <code>transcript-segment-view-model</code>，且要排除无障碍标签类名，否则时间戳会重复。</li>
+</ol>
+<h2 id="heading-1">三、生成的有用文件</h2>
+<table>
+<thead>
+<tr>
+<th>文件 / 目录</th>
+<th>路径</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>github-project-finder v1.4 测试产物</td>
+<td><code>D:\AI work\workbuddy\2026-12-04-10-09-08\github-finder-test\</code></td>
+<td>9 个 bug 的原始日志与 run_cases.sh</td>
+</tr>
+<tr>
+<td>v1.5 测试产物</td>
+<td><code>D:\AI work\workbuddy\2026-12-04-10-57-31\github-finder-test-v15\</code></td>
+<td>9 个 bug 的逐条修复状态核对</td>
+</tr>
+<tr>
+<td>v1.6 测试产物（12 组）</td>
+<td><code>D:\AI work\workbuddy\2026-12-04-11-32-30\github-finder-test-v16\</code></td>
+<td>.out/.err/.json 全套 + run_cases_v16.sh</td>
+</tr>
+<tr>
+<td>v1.9.1 / v2.1.0 测试日志</td>
+<td><code>2026-12-04-14-20-33\进度\</code>、<code>2026-12-04-15-22-03\进度\</code></td>
+<td>BUG-A/B/C 定位、bridge_cov 回归证据</td>
+</tr>
+<tr>
+<td>v2.2.0 测试 JSON（10 组）</td>
+<td><code>D:\AI work\workbuddy\2026-12-04-15-51-48\进度\</code></td>
+<td>zh1_xianyu.json 等 10 个结构化结果</td>
+</tr>
+<tr>
+<td>agent-session-reader skill</td>
+<td><code>C:\Users\Administrator\.workbuddy\skills\agent-session-reader\</code>（SKILL.md + scripts\read_session.py）</td>
+<td>按会话 ID 读 9 端 agent 会话正文</td>
+</tr>
+<tr>
+<td>agent-session-id 教学文本</td>
+<td><code>D:\AI work\workbuddy\2026-12-04-13-13-19\进度\教学_会话ID_skill_20261204_1343.md</code></td>
+<td>给新模型上手该 skill 的可复制说明</td>
+</tr>
+<tr>
+<td>SenseNova 双雷达报告</td>
+<td><code>D:\AI work\workbuddy\2026-12-04-15-05-35\进度\进度_20261204_1507_SenseNova双雷达报告.md</code></td>
+<td>逐模型成功率、官方免费清单、建议</td>
+</tr>
+<tr>
+<td>YouTube 逐字稿</td>
+<td><code>D:\AI work\workbuddy\2026-12-04-16-25-13\reports\日本社会华人的困境_逐字稿_fgGZsh0vv1E.txt</code></td>
+<td>533 段 58991 字节，全片覆盖</td>
+</tr>
+<tr>
+<td>日本签证优劣分析 HTML</td>
+<td><code>D:\AI work\workbuddy\2026-12-04-16-25-13\reports\日本签证优劣分析_fgGZsh0vv1E.html</code></td>
+<td>逐条核实表 + 可信度标注</td>
+</tr>
+<tr>
+<td>Loomy 配置备份（多份）</td>
+<td><code>C:\Users\Administrator\.loomy\config.json.bak-20261204_214149-pre-fix</code> 等</td>
+<td>每次改动前的可回滚副本</td>
+</tr>
+<tr>
+<td>Loomy 密钥文件</td>
+<td><code>C:\Users\Administrator\.loomy\secrets\provider-custom-nvidia-nim.enc</code>、<code>provider-custom-dots.enc</code></td>
+<td>DPAPI 加密的 provider 密钥</td>
+</tr>
+</tbody>
+</table>
+<h2 id="---1">四、待办 / 风险</h2>
+<ol>
+<li><strong>github-project-finder 备份目录改名</strong>：<code>_bak_20261204_1405/SKILL.md</code>、<code>_bak_20261204_1440_v2.0/SKILL.md</code> 仍会抢加载，需要改成 <code>SKILL.md.bak</code>。用户当天没拍板，明天可再确认。</li>
+<li><strong>两个疑似排序问题待定</strong>：「电子书 阅读」里「在线阅读」字面放行让教材仓库进强档；「pdf to markdown」里 PDF/Markdown 并列列举没降档。都属于非确定性 bug，需用户决定是否修。</li>
+<li><strong>23:30 定时任务当天完全没跑</strong>：12-04 既无三轴稿也无 daily-summary，这已是 12-02、12-03 之后的第三天连续异常（12-02 空壳、12-03 整段未执行、12-04 三轴全无）。建议直接核查 23:30 聚合任务的触发状态，不能一直靠第二天兜底。</li>
+<li><strong>SenseNova 待办</strong>：<code>sensenova-u1.6-lite</code> 要登记进 models.json（文生图类）；<code>deepseek-v4-flash</code> 是否失效需实测，若失效要四处一起清（models.json + 两个雷达 skip 清单）。</li>
+<li><strong>Kimi-K3 若要用必须显式传 <code>temperature=1</code></strong>，否则一定 code 3 失败。</li>
+<li><strong>Loomy</strong>：dots 与 NIM 已在 UI 正常显示，但若重启后又丢，说明启动时有模板同步覆盖 <code>config.json</code>（12-02 那次就是这么丢的），要查 <code>loomy-config.json</code> / <code>.loomy-template-sync-version</code>，不要再盲目重写。</li>
+<li><strong>agent-session-id 未加豆包</strong>：本次只给 reader 加了，ID 目前需从会话底部标记或 INDEX.md 里取。</li>
+</ol>
+
+  </div>
+
+  
+  <nav class="post-nav">
+    
+    <a href="/post/261204技术点/" class="post-nav-card post-nav-card--prev">
+      
+      <div class="post-nav-card__body">
+        <span class="post-nav-card__label meta-text">上一篇</span>
+        <span class="post-nav-card__title">技术点 · 2026-12-04</span>
+      </div>
+      <span class="post-nav-card__arrow">&larr;</span>
+    </a>
+    
+    
+    <a href="/post/261203项目流/" class="post-nav-card post-nav-card--next">
+      <div class="post-nav-card__body">
+        <span class="post-nav-card__label meta-text">下一篇</span>
+        <span class="post-nav-card__title">项目流 · 2026-12-03</span>
+      </div>
+      
+      <span class="post-nav-card__arrow">&rarr;</span>
+    </a>
+    
+  </nav>
+
+  
+  
+
+
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+
+    
+    
+    <nav class="footer-nav" aria-label="页脚导航">
+      
+      <a class="footer-nav__link" href="/">首页</a>
+      
+      <a class="footer-nav__link" href="/post">博客</a>
+      
+      <a class="footer-nav__link" href="/memos">闪念</a>
+      
+      <a class="footer-nav__link" href="/daily-note-blog/">归档</a>
+      
+      <a class="footer-nav__link" href="/tags">标签</a>
+      
+      <a class="footer-nav__link" href="/links">友链</a>
+      
+      <a class="footer-nav__link" href="/post/about">关于</a>
+      
+    </nav>
+    
+
+    
+    <div class="footer-social">
+      
+      
+      
+      <a class="footer-social__link" href="/feed.xml" aria-label="RSS">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6.18 15.64a2.18 2.18 0 110 4.36 2.18 2.18 0 010-4.36zM4 4.44A15.56 15.56 0 0119.56 20h-2.83A12.73 12.73 0 004 7.27V4.44zm0 5.66a9.9 9.9 0 019.9 9.9h-2.83A7.07 7.07 0 004 12.93V10.1z"/>
+        </svg>
+      </a>
+    </div>
+
+    
+    <div class="footer-copyright">
+      <p>&copy; 2026 W662000&#39;s Blog. All rights reserved.</p>
+    </div>
+
+    
+    
+    <div class="footer-custom">
+      Powered by Gridea Pro
+    </div>
+    
+
+    
+    <div class="footer-powered">
+      <span>Powered by <a href="https://gridea.pro" target="_blank" rel="noopener noreferrer">Gridea Pro</a></span>
+    </div>
+
+  </div>
+</footer>
+
+  
+  <div class="search-overlay" id="searchOverlay" style="display:none;">
+  <div class="search-modal">
+    <div class="search-header">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文章..." autocomplete="off" />
+      <span class="search-kbd">&#8984;K</span>
+      <button class="search-close" id="searchClose" type="button" aria-label="关闭搜索">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<script src="/scripts/search.js"></script>
+  
+
+  
+
+  
+
+  
+
+<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+</body>
+</html>
