@@ -179,24 +179,6 @@
     
     <article class="post-card post-card--list">
   <div class="post-card__body">
-    <a href="/post/260924工作总结/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">每日工作总结 · 2026-09-24</h3>
-    </a>
-    <a href="/post/260924工作总结/" class="post-card__excerpt clamp-2">
-      今日核心工作在两个方向。
-一、Hermes 弹窗问题诊断与修复。15:30 之后频繁弹出 git/控制台黑窗，排查定位到是 Hermes gateway 后台每约 5 分钟自动重连 5 个已损坏的 MCP server。每次重连 sp...
-    </a>
-    <div class="post-card__meta meta-text">
-      2026-12-05
-      
-    </div>
-  </div>
-  
-</article>
-
-    
-    <article class="post-card post-card--list">
-  <div class="post-card__body">
     <a href="/post/260923工作总结/" class="post-card__title-link">
       <h3 class="post-card__title clamp-3">每日工作总结 · 2026-09-23</h3>
     </a>
@@ -215,13 +197,12 @@
     
     <article class="post-card post-card--list">
   <div class="post-card__body">
-    <a href="/post/260922工作总结/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">每日工作总结 · 2026-09-22</h3>
+    <a href="/post/260924工作总结/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">每日工作总结 · 2026-09-24</h3>
     </a>
-    <a href="/post/260922工作总结/" class="post-card__excerpt clamp-2">
-      每日工作总结 · 2026-09-22
-AutoClaw zai 通道 403 限流排查完成，定位根因为服务端突发限流，非额度问题。
-ETF 组合回测独立验证完成，年化 17.43% 与文章 17.62% 基本一致，但最大回撤 -12...
+    <a href="/post/260924工作总结/" class="post-card__excerpt clamp-2">
+      今日核心工作在两个方向。
+一、Hermes 弹窗问题诊断与修复。15:30 之后频繁弹出 git/控制台黑窗，排查定位到是 Hermes gateway 后台每约 5 分钟自动重连 5 个已损坏的 MCP server。每次重连 sp...
     </a>
     <div class="post-card__meta meta-text">
       2026-12-05
@@ -234,11 +215,11 @@ ETF 组合回测独立验证完成，年化 17.43% 与文章 17.62% 基本一致
     
     <article class="post-card post-card--list">
   <div class="post-card__body">
-    <a href="/post/260921工作总结/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">每日工作总结 · 2026-09-21</h3>
+    <a href="/post/260925工作总结/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">每日工作总结 · 2026-09-25</h3>
     </a>
-    <a href="/post/260921工作总结/" class="post-card__excerpt clamp-2">
-      排查 AutoClaw 网关频繁断开问题。根本原因：V8 native 崩溃（退出码 2147483651），非 hosts 屏蔽。触发面为 bundle-MCP 批量启动 connector 后 event loop 打满。今日 d...
+    <a href="/post/260925工作总结/" class="post-card__excerpt clamp-2">
+      今日排查并修复 lobsterai 连续弹出 git 控制台窗口问题。根因是 publish_site.py 和 cloud_daily.py 调用 subprocess.run 调 git 时未加 CREATE_NO_WINDOW ...
     </a>
     <div class="post-card__meta meta-text">
       2026-12-05
@@ -257,6 +238,23 @@ ETF 组合回测独立验证完成，年化 17.43% 与文章 17.62% 基本一致
     <a href="/post/260919工作总结/" class="post-card__excerpt clamp-2">
       LobsterAI 回滚至 2026.8.14，解决升级后任务断流问题。备份数据与程序至 D:\LobsterAI_backup\。回滚成功，配置与工作区完整保留。
 关闭 LobsterAI 自动更新：在 app.asar 实施四处补...
+    </a>
+    <div class="post-card__meta meta-text">
+      2026-12-05
+      
+    </div>
+  </div>
+  
+</article>
+
+    
+    <article class="post-card post-card--list">
+  <div class="post-card__body">
+    <a href="/post/260921工作总结/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">每日工作总结 · 2026-09-21</h3>
+    </a>
+    <a href="/post/260921工作总结/" class="post-card__excerpt clamp-2">
+      排查 AutoClaw 网关频繁断开问题。根本原因：V8 native 崩溃（退出码 2147483651），非 hosts 屏蔽。触发面为 bundle-MCP 批量启动 connector 后 event loop 打满。今日 d...
     </a>
     <div class="post-card__meta meta-text">
       2026-12-05
@@ -306,6 +304,23 @@ ETF 组合回测独立验证完成，年化 17.43% 与文章 17.62% 基本一致
     
     <article class="post-card post-card--list">
   <div class="post-card__body">
+    <a href="/post/260914工作总结/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">每日工作总结 · 2026-09-14</h3>
+    </a>
+    <a href="/post/260914工作总结/" class="post-card__excerpt clamp-2">
+      今日无会话级机器日志记录，依对话上下文小结如下：。- 自动化任务执行：日 23:00 常规槽触发 automation-1784700756809，生成 2026-09-14 每日工作总结并推进四端发布。。- 源日志核验：工作区记忆目...
+    </a>
+    <div class="post-card__meta meta-text">
+      2026-12-05
+      
+    </div>
+  </div>
+  
+</article>
+
+    
+    <article class="post-card post-card--list">
+  <div class="post-card__body">
     <a href="/post/260917工作总结/" class="post-card__title-link">
       <h3 class="post-card__title clamp-3">每日工作总结 · 2026-09-17</h3>
     </a>
@@ -328,23 +343,6 @@ ETF 组合回测独立验证完成，年化 17.43% 与文章 17.62% 基本一致
     </a>
     <a href="/post/260915工作总结/" class="post-card__excerpt clamp-2">
       今日完成一项任务：Serv00 监控项目文件找回。用户口语说&amp;quot;ser00&amp;quot;，实际指 Serv00 免费主机注册监控项目。项目原在 daily-note-blog 仓库，于 2026-08-13 被 commit 删...
-    </a>
-    <div class="post-card__meta meta-text">
-      2026-12-05
-      
-    </div>
-  </div>
-  
-</article>
-
-    
-    <article class="post-card post-card--list">
-  <div class="post-card__body">
-    <a href="/post/260914工作总结/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">每日工作总结 · 2026-09-14</h3>
-    </a>
-    <a href="/post/260914工作总结/" class="post-card__excerpt clamp-2">
-      今日无会话级机器日志记录，依对话上下文小结如下：。- 自动化任务执行：日 23:00 常规槽触发 automation-1784700756809，生成 2026-09-14 每日工作总结并推进四端发布。。- 源日志核验：工作区记忆目...
     </a>
     <div class="post-card__meta meta-text">
       2026-12-05
