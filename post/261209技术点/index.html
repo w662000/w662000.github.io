@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+
+<link rel="stylesheet" href="/styles/base.css">
+<link rel="stylesheet" href="/styles/layout.css">
+<link rel="stylesheet" href="/styles/components.css">
+<link rel="stylesheet" href="/styles/article.css">
+<link rel="stylesheet" href="/styles/pages.css">
+<link rel="stylesheet" href="/styles/comments.css">
+<link rel="stylesheet" href="/styles/utilities.css">
+<link rel="stylesheet" href="/styles/responsive.css">
+
+
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+
+
+<style>:root { --heatmap-color: #39d353; }</style>
+
+
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('flavor-theme');
+      var theme = saved || 'dark';
+      if (theme === 'light') {
+        document.documentElement.classList.add('theme-light');
+      }
+    } catch (e) { }
+  })();
+</script>
+  <meta name="generator" content="Gridea Pro 0.0.0-dev">
+  <title>技术点 · 2026-12-09 | W662000&#39;s Blog</title>
+  
+<meta property="og:title" content="技术点 · 2026-12-09" />
+<meta property="og:type" content="article" />
+
+
+<meta name="description" content="wb-cn（WB 国内版） 数据源：D:\AI work\workbuddy\2026-12-09-14-07-35.workbuddy\memory\2026-12-09.md, D:\AI work\workbuddy\2026-12-09-14-46-57.workbuddy\memory\2026-12-09.md 技术要点 本工作区 Python 用&amp;hellip;">
+<link rel="canonical" href="https://towertop.kdns.fr/post/261209技术点/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"技术点 · 2026-12-09","url":"https://towertop.kdns.fr/post/261209技术点/","description":"wb-cn（WB 国内版） 数据源：D:\\AI work\\workbuddy\\2026-12-09-14-07-35.workbuddy\\memory\\2026-12-09.md, D:\\AI work\\workbuddy\\2026-12-09-14-46-57.workbuddy\\memory\\2026-12-09.md 技术要点 本工作区 Python 用\u0026hellip;","datePublished":"2026-12-10T11:16:19+08:00","dateModified":"2026-12-10T11:16:19+08:00","author":{"@type":"Person","name":"W662000's Blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"W662000's Blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://towertop.kdns.fr","name":"W662000's Blog","position":1},{"@type":"ListItem","item":"https://towertop.kdns.fr/post/261209技术点/","name":"技术点 · 2026-12-09","position":2}]}</script>
+<meta property="og:title" content="技术点 · 2026-12-09">
+<meta property="og:description" content="wb-cn（WB 国内版） 数据源：D:\AI work\workbuddy\2026-12-09-14-07-35.workbuddy\memory\2026-12-09.md, D:\AI work\workbuddy\2026-12-09-14-46-57.workbuddy\memory\2026-12-09.md 技术要点 本工作区 Python 用&amp;hellip;">
+<meta property="og:url" content="https://towertop.kdns.fr/post/261209技术点/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="W662000's Blog">
+<meta property="og:image" content="/images/avatar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://towertop.kdns.fr/post/261209技术点/">
+<meta name="twitter:title" content="技术点 · 2026-12-09">
+<meta name="twitter:description" content="wb-cn（WB 国内版） 数据源：D:\AI work\workbuddy\2026-12-09-14-07-35.workbuddy\memory\2026-12-09.md, D:\AI work\workbuddy\2026-12-09-14-46-57.workbuddy\memory\2026-12-09.md 技术要点 本工作区 Python 用&amp;hellip;">
+<meta name="twitter:image" content="/images/avatar.png">
+</head>
+<body class="flavor-theme">
+
+  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <div class="top-bar">
+
+      
+      <div class="top-bar__left">
+        
+        <a href="https://towertop.kdns.fr" class="site-avatar-link" aria-label="返回首页">
+          <img class="site-avatar" src="/images/avatar.png" alt="W662000&#39;s Blog" />
+        </a>
+        
+        <a href="https://towertop.kdns.fr" class="site-name-link">W662000&#39;s Blog</a>
+      </div>
+
+      
+      <nav class="top-bar__nav" id="sectionBar">
+        
+        
+        <a class="nav-item" href="/">首页</a>
+        
+        <a class="nav-item" href="/post">博客</a>
+        
+        <a class="nav-item" href="/memos">闪念</a>
+        
+        <a class="nav-item" href="/daily-note-blog/">归档</a>
+        
+        <a class="nav-item" href="/tags">标签</a>
+        
+        <a class="nav-item" href="/links">友链</a>
+        
+        <a class="nav-item" href="/post/about">关于</a>
+        
+        
+      </nav>
+
+      
+      <div class="top-bar__right">
+        <button class="btn-icon btn-search search-btn" id="btnSearch" type="button" aria-label="搜索">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="btn-icon theme-toggle theme-toggle-sun" id="themeToggleSun" type="button"
+          aria-label="切换到浅色模式">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 1C12.5523 1 13 1.44772 13 2V4C13 4.55228 12.5523 5 12 5C11.4477 5 11 4.55228 11 4V2C11 1.44772 11.4477 1 12 1Z"></path>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12ZM12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9Z"></path>
+            <path d="M13 20C13 19.4477 12.5523 19 12 19C11.4477 19 11 19.4477 11 20V22C11 22.5523 11.4477 23 12 23C12.5523 23 13 22.5523 13 22V20Z"></path>
+            <path d="M4.22282 4.22289C4.61335 3.83236 5.24651 3.83236 5.63704 4.22289L7.04704 5.63289C7.43756 6.02341 7.43756 6.65658 7.04704 7.0471C6.65651 7.43762 6.02335 7.43762 5.63283 7.0471L4.22282 5.6371C3.8323 5.24658 3.8323 4.61341 4.22282 4.22289Z"></path>
+            <path d="M18.367 16.9529C17.9765 16.5623 17.3433 16.5623 16.9528 16.9529C16.5623 17.3434 16.5623 17.9766 16.9528 18.3671L18.3628 19.7771C18.7533 20.1676 19.3865 20.1676 19.777 19.7771C20.1675 19.3866 20.1675 18.7534 19.777 18.3629L18.367 16.9529Z"></path>
+            <path d="M1 12C1 11.4477 1.44772 11 2 11H4C4.55228 11 5 11.4477 5 12C5 12.5523 4.55228 13 4 13H2C1.44772 13 1 12.5523 1 12Z"></path>
+            <path d="M20 11C19.4477 11 19 11.4477 19 12C19 12.5523 19.4477 13 20 13H22C22.5523 13 23 12.5523 23 12C23 11.4477 22.5523 11 22 11H20Z"></path>
+            <path d="M7.04704 16.9529C7.43756 17.3434 7.43756 17.9766 7.04704 18.3671L5.63704 19.7771C5.24651 20.1676 4.61335 20.1676 4.22282 19.7771C3.8323 19.3866 3.8323 18.7534 4.22283 18.3629L5.63283 16.9529C6.02335 16.5623 6.65651 16.5623 7.04704 16.9529Z"></path>
+            <path d="M19.777 5.6371C20.1675 5.24657 20.1675 4.61341 19.777 4.22289C19.3865 3.83236 18.7533 3.83236 18.3628 4.22289L16.9528 5.63289C16.5623 6.02341 16.5623 6.65658 16.9528 7.0471C17.3433 7.43762 17.9765 7.43762 18.367 7.0471L19.777 5.6371Z"></path>
+          </svg>
+        </button>
+        <button class="btn-icon theme-toggle theme-toggle-moon" id="themeToggleMoon" type="button"
+          aria-label="切换到深色模式">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C10.0222 2 8.08879 2.58649 6.4443 3.6853C4.79981 4.78412 3.51809 6.3459 2.76121 8.17317C2.00433 10.0004 1.8063 12.0111 2.19215 13.9509C2.578 15.8907 3.53041 17.6725 4.92894 19.0711C6.32746 20.4696 8.10929 21.422 10.0491 21.8079C11.9889 22.1937 13.9996 21.9957 15.8268 21.2388C17.6541 20.4819 19.2159 19.2002 20.3147 17.5557C21.4135 15.9112 22 13.9778 22 12C22 11.5955 21.7564 11.2309 21.3827 11.0761C21.009 10.9213 20.5789 11.0069 20.2929 11.2929C19.287 12.2988 17.9226 12.864 16.5 12.864C15.0774 12.864 13.713 12.2988 12.7071 11.2929C11.7012 10.287 11.136 8.92261 11.136 7.5C11.136 6.07739 11.7012 4.71304 12.7071 3.70711C12.9931 3.42111 13.0787 2.99099 12.9239 2.61732C12.7691 2.24364 12.4045 2 12 2ZM7.55544 5.34824C8.27036 4.87055 9.05353 4.51389 9.87357 4.28778C9.39271 5.27979 9.13604 6.37666 9.13604 7.5C9.13604 9.45304 9.91189 11.3261 11.2929 12.7071C12.6739 14.0881 14.547 14.864 16.5 14.864C17.6233 14.864 18.7202 14.6073 19.7122 14.1264C19.4861 14.9465 19.1295 15.7296 18.6518 16.4446C17.7727 17.7602 16.5233 18.7855 15.0615 19.391C13.5997 19.9965 11.9911 20.155 10.4393 19.8463C8.88743 19.5376 7.46197 18.7757 6.34315 17.6569C5.21447 16.538 4.4624 15.1126 4.15372 13.5607C3.84504 12.0089 4.00347 10.4003 4.60897 8.93853C5.21447 7.47672 6.23985 6.22729 7.55544 5.34824Z"></path>
+            <path d="M19 2C19.5523 2 20 2.44772 20 3V4H21C21.5523 4 22 4.44772 22 5C22 5.55228 21.5523 6 21 6H20V7C20 7.55228 19.5523 8 19 8C18.4477 8 18 7.55228 18 7V6H17C16.4477 6 16 5.55228 16 5C16 4.44772 16.4477 4 17 4H18V3C18 2.44772 18.4477 2 19 2Z"></path>
+          </svg>
+        </button>
+        <button class="btn-icon btn-nav-toggle mobile-only" id="btnNavToggle" type="button" aria-label="切换导航">
+          <div class="hamburger" id="hamburger">
+            <span class="hamburger__line hamburger__line--top"></span>
+            <span class="hamburger__line hamburger__line--bottom"></span>
+          </div>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+
+<div class="header-spacer"></div>
+
+<script>
+(function(){
+  var btn = document.getElementById('btnNavToggle');
+  var nav = document.getElementById('sectionBar');
+  var hamburger = document.getElementById('hamburger');
+  if (btn && nav) {
+    btn.addEventListener('click', function(){
+      nav.classList.toggle('top-bar__nav--open');
+      if (hamburger) hamburger.classList.toggle('is-active');
+    });
+    nav.querySelectorAll('.nav-item').forEach(function(item){
+      item.addEventListener('click', function(){
+        nav.classList.remove('top-bar__nav--open');
+        if (hamburger) hamburger.classList.remove('is-active');
+      });
+    });
+  }
+
+  var root = document.documentElement;
+  var applyTheme = function(theme, persist){
+    if (theme === 'light') {
+      root.classList.add('theme-light');
+    } else {
+      root.classList.remove('theme-light');
+    }
+    if (persist) {
+      try { localStorage.setItem('flavor-theme', theme); } catch (e) {}
+    }
+  };
+  document.querySelectorAll('.theme-toggle').forEach(function(el){
+    el.addEventListener('click', function(){
+      applyTheme(root.classList.contains('theme-light') ? 'dark' : 'light', true);
+    });
+  });
+})();
+</script>
+
+  <main class="site-main" role="main">
+    
+<article class="article-container">
+  <header class="article-header">
+    <h1 class="article-title">技术点 · 2026-12-09</h1>
+    <div class="article-meta">
+      
+      <span class="article-meta__item">2026-12-10</span>
+      
+      <span class="article-meta__sep">·</span>
+      <span class="article-meta__item">6 分钟阅读</span>
+      
+    </div>
+    
+    <div class="article-header__tags">
+      
+      <a href="/tag/workbuddy/" class="tag-pill tag-pill--sm">workbuddy</a>
+      
+      <a href="/tag/3axis/" class="tag-pill tag-pill--sm">3axis</a>
+      
+    </div>
+    
+  </header>
+
+  
+
+  <div class="article-content">
+    <h2 id="wb-cnwb-">wb-cn（WB 国内版）</h2>
+<blockquote>
+<p>数据源：D:\AI work\workbuddy\2026-12-09-14-07-35.workbuddy\memory\2026-12-09.md, D:\AI work\workbuddy\2026-12-09-14-46-57.workbuddy\memory\2026-12-09.md</p>
+</blockquote>
+<h2 id="heading">技术要点</h2>
+<ul>
+<li>本工作区 Python 用 uv 独立环境：战功表/.venv/Scripts/python.exe（已装 openpyxl）；系统独立 python 在 C:/Users/Administrator/AppData/Roaming/uv/python/cpython-3.12.15-windows-x86_64-none/python.exe</li>
+<li>jfif 截图本质是 PNG，工具读不了 .jfif 扩展名，复制成 .jpg/.png 即可读。</li>
+<li>纯标准库 PNG 裁剪放大脚本：战功表/crop_png.py（无 PIL 时用）。</li>
+</ul>
+<h2 id="1415--8844-vs--zt780de5net">14:15 涨停回调严选池数量差异排查（家机 8844 vs 云端 zt.780.de5.net）</h2>
+<ul>
+<li>结论：两端严选池口径不一致，云端少三道过滤：<code>back_days&gt;=2</code>、反弹≤10%、接近涨停不追。gap 的 +1 映射（本地{3,5,6,7} -&gt; 云端{4,6,7,8}）是 09-22 已修过的正确映射，不是本次根因。</li>
+<li>实测快照 14:11：本地 CANDS=18 / ALLPOOL=116；云端 pool.json entries=116、静态严选=22；云端多 4 只：002290 禾盛新材、603955 灵动股份（反弹&gt;10% / 接近涨停被本地剔除），002957 科瑞技术、600498 烽火通信（back_days=1 被本地剔除）。</li>
+<li>待修位置：<code>cf_worker/dashboard.html</code> 严选过滤（约313-321行）和 <code>cf_worker/worker.js</code> codes 过滤（约229-238行），需补三条同口径过滤；<code>publish_site.py</code> 字段已够，不用改。</li>
+<li>详细进度：<code>进度/进度_20261209_1415.md</code>。</li>
+</ul>
+<h2 id="wb-intlwb-">wb-intl（WB 国际版）</h2>
+<blockquote>
+<p>数据源：D:\workspace\workbuddyai\2026-12-09-10-34-10.workbuddy-ai\memory\2026-12-09.md</p>
+</blockquote>
+<h2 id="v1-">定时任务雷达（新项目，v1 已跑通）</h2>
+<ul>
+<li>位置：<code>D:\AI work\workbuddy\task_radar\</code>（ASCII 路径，方便 VBS 自启）
+<ul>
+<li><code>radar_core.py</code> 数据核心：读 WB 库 → 按 rrule 展开计划时刻 → 与实际运行逐槽对账</li>
+<li><code>serve_8880.py</code> 本地服务（127.0.0.1:8880）：静态页 + <code>/api/days</code>、<code>/api/radar</code>、<code>/api/sources</code>，20s 缓存，日志在 <code>logs/radar.log</code></li>
+<li><code>index.html</code> 页面：左侧日期（30 天健康度）+ 右侧任务汇总表，行可展开逐次明细，支持 <code>?date=&amp;open=&amp;bad=1</code> 深链</li>
+<li><code>start.bat</code> / <code>stop.bat</code> / <code>TaskRadar-AutoStart.vbs</code>（VBS 已纯 ASCII 化并放入 Startup）</li>
+</ul>
+</li>
+<li>数据源：<code>C:\Users\Administrator\.workbuddy-ai\workbuddy.db</code> 的 <code>automations</code> / <code>automation_runs</code> 表（只读，WAL 下 mode=ro 可用）</li>
+<li>判定规则：跑通=正常、success=0=失败（会翻译 failure_code/reason_code）、超计划 90 分钟无记录=漏跑、90 分钟内=待确认、PAUSED=已暂停不计漏跑、当天零运行记录=「无记录」</li>
+<li>rrule 展开是自研的（无 dateutil），anchor 取 next_run_at 回退，支持 DAILY/WEEKLY/MONTHLY/HOURLY + INTERVAL/BYDAY/BYMONTHDAY/BYHOUR/BYMINUTE</li>
+<li>样式参考 <code>D:\AI work\workbuddy\2026-11-17-01-21-22\副业综合站</code>（8870 副业雷达，绿色 paper 主题）</li>
+<li>下一步：<code>radar_core.SOURCES</code> 里追加其他 agent 的库/配置即可接入（目前仅 WB 国际版；本机 .hermes 有 sqlite，其他 agent 多为 json 配置）</li>
+</ul>
+<h2 id="--">接入自启 + 看门狗（同日下午）</h2>
+<ul>
+<li>自启：<code>TaskRadar-AutoStart.vbs</code> 已复制到 <code>shell:startup</code>（纯 ASCII，与 SideHub-AutoStart.vbs 同套路）</li>
+<li>看门狗 8853 两处配置已改（均先备份 <code>.bak-20261209-add8880</code>）：
+<ul>
+<li><code>C:\Users\Administrator\.openclaw-autoclaw\workspace\scripts\watchdog_dashboard_8853.py</code> 的 <code>PROJECTS</code> 加 <code>(8880, '定时任务雷达', ...serve_8880.py, 'uv Python 3.12.15 (WB自动化对账)')</code></li>
+<li><code>start_fund_dashboards.ps1</code> 的 <code>$dashboards</code> 加 8880 条目 + 头部注释 + 结尾 Log 行</li>
+</ul>
+</li>
+<li>看门狗热重载：<code>POST http://127.0.0.1:8853/api/start {&quot;port&quot;:8853,&quot;action&quot;:&quot;restart&quot;}</code>（不杀进程），现监控 17 项全绿</li>
+<li>实测链路：暂停(8880) → 一键拉起 → 11 秒恢复；11:00:48 计划任务自己把 8880 拉起过一次（旧的手工进程已死，说明只有计划任务拉起的才持久）</li>
+<li><code>serve_8880.py</code> 加了端口占用自检：已在监听就静默退出，避免 VBS 与看门狗同时拉起产生双实例</li>
+</ul>
+<h2 id="heading-1">联盟战功榜（截图转表格）</h2>
+<ul>
+<li>位置：<code>D:\workspace\workbuddyai\2026-12-09-10-34-10\联盟战功榜\</code>
+<ul>
+<li><code>build_merit.py</code> 数据源（62 行硬编码，来自 D:\HDDownload 16 张截图逐行核对）+ 生成 HTML/CSV</li>
+<li>产物：<code>联盟战功榜.html</code>（可排序/搜索）、<code>联盟战功榜.csv</code>（UTF-8 BOM，Excel 直接开）</li>
+</ul>
+</li>
+<li>关键结论：截图只有 62 人，联盟实际 138 人；贡献排名覆盖 69–138，缺号 70-74/76/78/79，1–68 完全没截到 → 战功 2,302,602 以上还有约 76 人没在截图里</li>
+<li>数据规律：童话系 16 人、龍系 11 人；在线 4 人（权日日夜夜、龍丨星神阿哈、童话丨暗蝶、童话丨剑七夜）；官职仅 大都督(童话丨暗蝶)、西城太守(爱妃)</li>
+<li>技术备忘：<code>.jfif</code> 不能被 ViewImage 读，改扩展名为 <code>.jpg</code> 即可；本机 uv python 无 PIL / openpyxl</li>
+</ul>
+<h2 id="---137-">联盟战功榜 · 合并 137 人（同日下午）</h2>
+<ul>
+<li>用户补来 <code>D:\HDDownload\联盟成员名单_75人.xlsx</code>（19 张截图去重，贡献排名 1–79），与之前 62 人（69/75/77、80–138）<strong>排名零重叠</strong>，合并后 137 人，仅缺贡献排名 9</li>
+<li>脚本换成 <code>联盟战功榜\build_rank.py</code>（SHOT_ROWS 62 + XLSX_ROWS 75，按名称去重、按战功重排），输出同名 HTML/CSV（新增 阵营 列，截图侧无阵营数据填「—」）</li>
+<li>关键数字：战功合计 449,285,005；榜首 龍丨天天 16,859,462（副盟主）；盟主 童话丨雨轩 8,859,831 排第 8；前 10 占 23.8%</li>
+<li>阵营分布（仅 75 人那批有）：王 55、衡 10、诡 6、霸 4</li>
+<li>两批快照时间不同（在线 13 vs 16），战功非同一时刻，已在页面标注；xlsx 原作者标注 童话丨剑ヒ / 廿日 / 米災罱 三个名字可能识别有误</li>
+</ul>
+<h2 id="autoclaw-115autoclaw-115">autoclaw-115（AutoClaw 1.15）</h2>
+<blockquote>
+<p>数据源：无</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+<h2 id="au-intlautoclaw-">au-intl（AutoClaw 国际版）</h2>
+<blockquote>
+<p>数据源：无</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+<h2 id="lobsterailobsterai">lobsterai（LobsterAI）</h2>
+<blockquote>
+<p>数据源：无</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+<h2 id="loomyloomy">loomy（Loomy）</h2>
+<blockquote>
+<p>数据源：无</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+<h2 id="raccoon">raccoon（办公小浣熊）</h2>
+<blockquote>
+<p>数据源：无</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+<h2 id="dshdsh">dsh（DSH）</h2>
+<blockquote>
+<p>数据源：C:\Users\Administrator.dsh\sessions</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+
+  </div>
+
+  
+  <nav class="post-nav">
+    
+    <a href="/post/261209项目流/" class="post-nav-card post-nav-card--prev">
+      
+      <div class="post-nav-card__body">
+        <span class="post-nav-card__label meta-text">上一篇</span>
+        <span class="post-nav-card__title">项目流 · 2026-12-09</span>
+      </div>
+      <span class="post-nav-card__arrow">&larr;</span>
+    </a>
+    
+    
+    <a href="/post/261209多Agent工作日志/" class="post-nav-card post-nav-card--next">
+      <div class="post-nav-card__body">
+        <span class="post-nav-card__label meta-text">下一篇</span>
+        <span class="post-nav-card__title">多 Agent 工作日志 · 2026-12-09</span>
+      </div>
+      
+      <span class="post-nav-card__arrow">&rarr;</span>
+    </a>
+    
+  </nav>
+
+  
+  
+
+
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+
+    
+    
+    <nav class="footer-nav" aria-label="页脚导航">
+      
+      <a class="footer-nav__link" href="/">首页</a>
+      
+      <a class="footer-nav__link" href="/post">博客</a>
+      
+      <a class="footer-nav__link" href="/memos">闪念</a>
+      
+      <a class="footer-nav__link" href="/daily-note-blog/">归档</a>
+      
+      <a class="footer-nav__link" href="/tags">标签</a>
+      
+      <a class="footer-nav__link" href="/links">友链</a>
+      
+      <a class="footer-nav__link" href="/post/about">关于</a>
+      
+    </nav>
+    
+
+    
+    <div class="footer-social">
+      
+      
+      
+      <a class="footer-social__link" href="/feed.xml" aria-label="RSS">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6.18 15.64a2.18 2.18 0 110 4.36 2.18 2.18 0 010-4.36zM4 4.44A15.56 15.56 0 0119.56 20h-2.83A12.73 12.73 0 004 7.27V4.44zm0 5.66a9.9 9.9 0 019.9 9.9h-2.83A7.07 7.07 0 004 12.93V10.1z"/>
+        </svg>
+      </a>
+    </div>
+
+    
+    <div class="footer-copyright">
+      <p>&copy; 2026 W662000&#39;s Blog. All rights reserved.</p>
+    </div>
+
+    
+    
+    <div class="footer-custom">
+      Powered by Gridea Pro
+    </div>
+    
+
+    
+    <div class="footer-powered">
+      <span>Powered by <a href="https://gridea.pro" target="_blank" rel="noopener noreferrer">Gridea Pro</a></span>
+    </div>
+
+  </div>
+</footer>
+
+  
+  <div class="search-overlay" id="searchOverlay" style="display:none;">
+  <div class="search-modal">
+    <div class="search-header">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文章..." autocomplete="off" />
+      <span class="search-kbd">&#8984;K</span>
+      <button class="search-close" id="searchClose" type="button" aria-label="关闭搜索">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<script src="/scripts/search.js"></script>
+  
+
+  
+
+  
+
+  
+
+<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+</body>
+</html>
