@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="stylesheet" href="/styles/main.min.css">
+
+
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+
+
+<style>:root { --heatmap-color: #39d353; }</style>
+
+
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('flavor-theme');
+      var theme = saved || 'dark';
+      if (theme === 'light') {
+        document.documentElement.classList.add('theme-light');
+      }
+    } catch (e) { }
+  })();
+</script>
+  <meta name="generator" content="Gridea Pro 0.0.0-dev">
+  <title>技术点 · 2026-12-10 | W662000&#39;s Blog</title>
+  
+<meta property="og:title" content="技术点 · 2026-12-10" />
+<meta property="og:type" content="article" />
+
+
+<meta name="description" content="wb-cn（WB 国内版） 数据源：D:\AI work\workbuddy.workbuddy\memory\2026-12-10.md, D:\AI work\workbuddy\2026-12-10-00-04-50.workbuddy\memory\2026-12-10.md 4 端发布脚本升级：zcode → DSH（已完成） 用户拍板：DSH 深度&amp;hellip;">
+<link rel="canonical" href="https://towertop.kdns.fr/post/261210技术点/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"技术点 · 2026-12-10","url":"https://towertop.kdns.fr/post/261210技术点/","description":"wb-cn（WB 国内版） 数据源：D:\\AI work\\workbuddy.workbuddy\\memory\\2026-12-10.md, D:\\AI work\\workbuddy\\2026-12-10-00-04-50.workbuddy\\memory\\2026-12-10.md 4 端发布脚本升级：zcode → DSH（已完成） 用户拍板：DSH 深度\u0026hellip;","datePublished":"2026-12-10T22:59:51+08:00","dateModified":"2026-12-10T22:59:51+08:00","author":{"@type":"Person","name":"W662000's Blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"W662000's Blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://towertop.kdns.fr","name":"W662000's Blog","position":1},{"@type":"ListItem","item":"https://towertop.kdns.fr/post/261210技术点/","name":"技术点 · 2026-12-10","position":2}]}</script>
+<meta property="og:title" content="技术点 · 2026-12-10">
+<meta property="og:description" content="wb-cn（WB 国内版） 数据源：D:\AI work\workbuddy.workbuddy\memory\2026-12-10.md, D:\AI work\workbuddy\2026-12-10-00-04-50.workbuddy\memory\2026-12-10.md 4 端发布脚本升级：zcode → DSH（已完成） 用户拍板：DSH 深度&amp;hellip;">
+<meta property="og:url" content="https://towertop.kdns.fr/post/261210技术点/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="W662000's Blog">
+<meta property="og:image" content="/images/avatar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://towertop.kdns.fr/post/261210技术点/">
+<meta name="twitter:title" content="技术点 · 2026-12-10">
+<meta name="twitter:description" content="wb-cn（WB 国内版） 数据源：D:\AI work\workbuddy.workbuddy\memory\2026-12-10.md, D:\AI work\workbuddy\2026-12-10-00-04-50.workbuddy\memory\2026-12-10.md 4 端发布脚本升级：zcode → DSH（已完成） 用户拍板：DSH 深度&amp;hellip;">
+<meta name="twitter:image" content="/images/avatar.png">
+</head>
+<body class="flavor-theme">
+
+  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <div class="top-bar">
+
+      
+      <div class="top-bar__left">
+        
+        <a href="https://towertop.kdns.fr" class="site-avatar-link" aria-label="返回首页">
+          <img class="site-avatar" src="/images/avatar.png" alt="W662000&#39;s Blog" />
+        </a>
+        
+        <a href="https://towertop.kdns.fr" class="site-name-link">W662000&#39;s Blog</a>
+      </div>
+
+      
+      <nav class="top-bar__nav" id="sectionBar">
+        
+        
+        <a class="nav-item" href="/">首页</a>
+        
+        <a class="nav-item" href="/post">博客</a>
+        
+        <a class="nav-item" href="/memos">闪念</a>
+        
+        <a class="nav-item" href="/daily-note-blog/">归档</a>
+        
+        <a class="nav-item" href="/tags">标签</a>
+        
+        <a class="nav-item" href="/links">友链</a>
+        
+        <a class="nav-item" href="/post/about">关于</a>
+        
+        
+      </nav>
+
+      
+      <div class="top-bar__right">
+        <button class="btn-icon btn-search search-btn" id="btnSearch" type="button" aria-label="搜索">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="btn-icon theme-toggle theme-toggle-sun" id="themeToggleSun" type="button"
+          aria-label="切换到浅色模式">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 1C12.5523 1 13 1.44772 13 2V4C13 4.55228 12.5523 5 12 5C11.4477 5 11 4.55228 11 4V2C11 1.44772 11.4477 1 12 1Z"></path>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12ZM12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9Z"></path>
+            <path d="M13 20C13 19.4477 12.5523 19 12 19C11.4477 19 11 19.4477 11 20V22C11 22.5523 11.4477 23 12 23C12.5523 23 13 22.5523 13 22V20Z"></path>
+            <path d="M4.22282 4.22289C4.61335 3.83236 5.24651 3.83236 5.63704 4.22289L7.04704 5.63289C7.43756 6.02341 7.43756 6.65658 7.04704 7.0471C6.65651 7.43762 6.02335 7.43762 5.63283 7.0471L4.22282 5.6371C3.8323 5.24658 3.8323 4.61341 4.22282 4.22289Z"></path>
+            <path d="M18.367 16.9529C17.9765 16.5623 17.3433 16.5623 16.9528 16.9529C16.5623 17.3434 16.5623 17.9766 16.9528 18.3671L18.3628 19.7771C18.7533 20.1676 19.3865 20.1676 19.777 19.7771C20.1675 19.3866 20.1675 18.7534 19.777 18.3629L18.367 16.9529Z"></path>
+            <path d="M1 12C1 11.4477 1.44772 11 2 11H4C4.55228 11 5 11.4477 5 12C5 12.5523 4.55228 13 4 13H2C1.44772 13 1 12.5523 1 12Z"></path>
+            <path d="M20 11C19.4477 11 19 11.4477 19 12C19 12.5523 19.4477 13 20 13H22C22.5523 13 23 12.5523 23 12C23 11.4477 22.5523 11 22 11H20Z"></path>
+            <path d="M7.04704 16.9529C7.43756 17.3434 7.43756 17.9766 7.04704 18.3671L5.63704 19.7771C5.24651 20.1676 4.61335 20.1676 4.22282 19.7771C3.8323 19.3866 3.8323 18.7534 4.22283 18.3629L5.63283 16.9529C6.02335 16.5623 6.65651 16.5623 7.04704 16.9529Z"></path>
+            <path d="M19.777 5.6371C20.1675 5.24657 20.1675 4.61341 19.777 4.22289C19.3865 3.83236 18.7533 3.83236 18.3628 4.22289L16.9528 5.63289C16.5623 6.02341 16.5623 6.65658 16.9528 7.0471C17.3433 7.43762 17.9765 7.43762 18.367 7.0471L19.777 5.6371Z"></path>
+          </svg>
+        </button>
+        <button class="btn-icon theme-toggle theme-toggle-moon" id="themeToggleMoon" type="button"
+          aria-label="切换到深色模式">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C10.0222 2 8.08879 2.58649 6.4443 3.6853C4.79981 4.78412 3.51809 6.3459 2.76121 8.17317C2.00433 10.0004 1.8063 12.0111 2.19215 13.9509C2.578 15.8907 3.53041 17.6725 4.92894 19.0711C6.32746 20.4696 8.10929 21.422 10.0491 21.8079C11.9889 22.1937 13.9996 21.9957 15.8268 21.2388C17.6541 20.4819 19.2159 19.2002 20.3147 17.5557C21.4135 15.9112 22 13.9778 22 12C22 11.5955 21.7564 11.2309 21.3827 11.0761C21.009 10.9213 20.5789 11.0069 20.2929 11.2929C19.287 12.2988 17.9226 12.864 16.5 12.864C15.0774 12.864 13.713 12.2988 12.7071 11.2929C11.7012 10.287 11.136 8.92261 11.136 7.5C11.136 6.07739 11.7012 4.71304 12.7071 3.70711C12.9931 3.42111 13.0787 2.99099 12.9239 2.61732C12.7691 2.24364 12.4045 2 12 2ZM7.55544 5.34824C8.27036 4.87055 9.05353 4.51389 9.87357 4.28778C9.39271 5.27979 9.13604 6.37666 9.13604 7.5C9.13604 9.45304 9.91189 11.3261 11.2929 12.7071C12.6739 14.0881 14.547 14.864 16.5 14.864C17.6233 14.864 18.7202 14.6073 19.7122 14.1264C19.4861 14.9465 19.1295 15.7296 18.6518 16.4446C17.7727 17.7602 16.5233 18.7855 15.0615 19.391C13.5997 19.9965 11.9911 20.155 10.4393 19.8463C8.88743 19.5376 7.46197 18.7757 6.34315 17.6569C5.21447 16.538 4.4624 15.1126 4.15372 13.5607C3.84504 12.0089 4.00347 10.4003 4.60897 8.93853C5.21447 7.47672 6.23985 6.22729 7.55544 5.34824Z"></path>
+            <path d="M19 2C19.5523 2 20 2.44772 20 3V4H21C21.5523 4 22 4.44772 22 5C22 5.55228 21.5523 6 21 6H20V7C20 7.55228 19.5523 8 19 8C18.4477 8 18 7.55228 18 7V6H17C16.4477 6 16 5.55228 16 5C16 4.44772 16.4477 4 17 4H18V3C18 2.44772 18.4477 2 19 2Z"></path>
+          </svg>
+        </button>
+        <button class="btn-icon btn-nav-toggle mobile-only" id="btnNavToggle" type="button" aria-label="切换导航">
+          <div class="hamburger" id="hamburger">
+            <span class="hamburger__line hamburger__line--top"></span>
+            <span class="hamburger__line hamburger__line--bottom"></span>
+          </div>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+
+<div class="header-spacer"></div>
+
+<script>
+(function(){
+  var btn = document.getElementById('btnNavToggle');
+  var nav = document.getElementById('sectionBar');
+  var hamburger = document.getElementById('hamburger');
+  if (btn && nav) {
+    btn.addEventListener('click', function(){
+      nav.classList.toggle('top-bar__nav--open');
+      if (hamburger) hamburger.classList.toggle('is-active');
+    });
+    nav.querySelectorAll('.nav-item').forEach(function(item){
+      item.addEventListener('click', function(){
+        nav.classList.remove('top-bar__nav--open');
+        if (hamburger) hamburger.classList.remove('is-active');
+      });
+    });
+  }
+
+  var root = document.documentElement;
+  var applyTheme = function(theme, persist){
+    if (theme === 'light') {
+      root.classList.add('theme-light');
+    } else {
+      root.classList.remove('theme-light');
+    }
+    if (persist) {
+      try { localStorage.setItem('flavor-theme', theme); } catch (e) {}
+    }
+  };
+  document.querySelectorAll('.theme-toggle').forEach(function(el){
+    el.addEventListener('click', function(){
+      applyTheme(root.classList.contains('theme-light') ? 'dark' : 'light', true);
+    });
+  });
+})();
+</script>
+
+  <main class="site-main" role="main">
+    
+<article class="article-container">
+  <header class="article-header">
+    <h1 class="article-title">技术点 · 2026-12-10</h1>
+    <div class="article-meta">
+      
+      <span class="article-meta__item">2026-12-10</span>
+      
+      <span class="article-meta__sep">·</span>
+      <span class="article-meta__item">16 分钟阅读</span>
+      
+    </div>
+    
+    <div class="article-header__tags">
+      
+      <a href="/tag/workbuddy/" class="tag-pill tag-pill--sm">workbuddy</a>
+      
+      <a href="/tag/3axis/" class="tag-pill tag-pill--sm">3axis</a>
+      
+    </div>
+    
+  </header>
+
+  
+
+  <div class="article-content">
+    <h2 id="wb-cnwb-">wb-cn（WB 国内版）</h2>
+<blockquote>
+<p>数据源：D:\AI work\workbuddy.workbuddy\memory\2026-12-10.md, D:\AI work\workbuddy\2026-12-10-00-04-50.workbuddy\memory\2026-12-10.md</p>
+</blockquote>
+<h2 id="4-zcode--dsh">4 端发布脚本升级：zcode → DSH（已完成）</h2>
+<ul>
+<li>用户拍板：DSH 深度解压 zstd 取当天对话原文；四脚本+列车注释全改、全留 .bak。</li>
+<li>改动 5 文件（均在 <code>D:\AI work\workbuddy\</code>，备份后缀 <code>.bak_20261210_1035_zcode2dsh</code>）：<br />
+<code>multi_agent_sources.py</code>（新增 dsh_daily()，collect 第8平台 zcode→dsh，zcode_daily 保留兼容不再调用）；<br />
+<code>generate_daily_summary.py</code>（&ndash;multi prompt/fallback 从写死 4 agent 改动态 8 agent）；<br />
+<code>publish_3axis_extra.py</code>（兜底分节动态化，修掉&quot;写死4节丢后4平台&quot;的 bug）；<br />
+<code>backfill_daily_4ends.py</code>（补总结加 &ndash;multi 与三轴同口径）；<code>publish_train.py</code>（注释口径）。</li>
+<li>依赖：zstandard 0.26.0 装入列车固定 Python(cpython-3.12.15) via <code>uv pip install --python &lt;py&gt; --break-system-packages zstandard</code>，pythonw 可 import，未改列车配置。</li>
+<li>DSH 数据源结论：无逐日 memory，走 <code>~/.dsh/sessions/*/*/session*.jsonl.zstd</code>，zstd 流式解压 + mtime 粗筛 + 逐行 time 精筛北京时间当天；对话在 user/message 与 assistant/message 的 content[]；projcache.json 数据陈旧(8月)不可用。</li>
+<li>验证：5 脚本 py_compile 通过；dsh_daily 12-07 采到 69 条对话 47320 字符；prompt 生成 8 节+总计；三轴 &ndash;dry 正常；zcode 无实际调用残留。</li>
+<li>⚠️ 既有问题（未修，非本次范围）：论坛脚本 <code>bbs1org-deploy/publish_worklog_to_forums.py</code> 缺 <code>Crypto</code> 依赖，今天列车日志已报，属独立故障。</li>
+<li>进度详情：<code>进度/进度_20261210_1040_4端发布脚本zcode换DSH.md</code></li>
+</ul>
+<h2 id="-crypto----fail-1240-">论坛 Crypto 修复 + 三个 FAIL 步骤排查（12:40 完成）</h2>
+<ul>
+<li>用户拍板装库+查三步骤。<code>uv pip install --python &lt;固定3.12.15 py&gt; --break-system-packages pycryptodome</code>（4.7.0），python.exe/pythonw.exe 均验证 import OK。</li>
+<li>step6_forums 与 step0c 的 FAIL <strong>同源</strong>：都是缺 Crypto。三轴 md 其实已生成成功，崩在 <code>publish_3axis_extra.py:235</code> import 论坛模块。装库后 importlib 精确复现通过；单跑论坛 <code>--date 2026-12-09</code> 正常跑完（WAF cookie 解出、两边已存在跳过、未重复发帖）。</li>
+<li>step1_handoff_publish FAIL 600s：从 12-03 起连续 8 天超时（12-01/02 OK 时收件箱为空）。根因是外层列车给 600s，内层 <code>cmd_publish</code> 第5步 <code>_run_youdao_5th()</code> 单给 900s，内层超时&gt;外层必被掐断；另有 5 篇 handoff 积压，每篇论坛 MCP 12次重试×(45s+退避)。</li>
+<li>step3_youdao FAIL 1800s：从 12-01 起连续 10 天超时。upload_youdao.py 扫描范围过大（techpoint 目录几百篇 Hermes 外文文档残留逐篇读+算中文占比），100s 受控诊断只过 88 个文件还没进 CLI 阶段。</li>
+<li>发现设计缺陷：<code>handoff_flow.py</code> 的 <code>--dry-run</code> 也会启动有道上传（第5步不受 dry_run 控制）。</li>
+<li><strong>未改任何脚本代码</strong>，只装了依赖；step1/step3 修法待用户拍板。进度：<code>进度/进度_20261210_1240_论坛Crypto修复与三步骤超时排查.md</code></li>
+</ul>
+<h2 id="-234-1320-234">方案 2+3+4 落地（13:20 完成，用户拍板「2＋3＋4」）</h2>
+<ul>
+<li>备份后缀 <code>.bak_20261210_1257_youdao_split</code>（3 脚本）。</li>
+<li><strong>诊断纠错</strong>：①论坛 MCP 端点健康，首次探测拿 WAF 页是我 UA 写错（漏 KHTML），网络层不用改；②有道慢不在本地扫描（1.1s），真瓶颈是云端 <code>list</code> 接口故障——单次 61.6s 返回 <code>MCP error -32001: Request timed out</code>，<code>search</code> 仅 3.9s 正常。</li>
+<li>改动：<code>upload_youdao.py</code> 加头部8KB内容采样预筛（按文件名筛会误伤：134个纯外文文件名里60/60标题含中文）+ <code>run_list()</code> 识别 list 故障立即降级到 search 兜底；<code>handoff_flow.py</code> 的 <code>_run_youdao_5th()</code> 改 Popen 异步（900s同步→异步，输出 <code>handoff/youdao_5th_async_YYYYMMDD.log</code>）；<code>publish_train.py</code> step3 移到 ASYNC_STEPS 用新增 <code>run_async()</code> 后台跑（输出 <code>logs/youdao_async_YYYYMMDD.log</code>），step1 timeout 600→1800。</li>
+<li>验证：3 脚本 py_compile 过；列车同步12步+异步1步结构正确；run_list 本次1.8s正常（云端间歇故障，健康时零回归）。</li>
+<li>待观察：下次列车 step1 不再600s FAIL、step3_async 秒级OK；有道异步日志最终跑完情况。</li>
+<li>进度：<code>进度/进度_20261210_1320_方案234_有道拆分与超时修复.md</code></li>
+</ul>
+<h2 id="1330">有道触发点去重（13:30，用户拍板&quot;只去重不新建定时任务&quot;）</h2>
+<ul>
+<li>问题：拆分后一趟列车拉起 2 个有道进程（step1 内 _run_youdao_5th + step3_async），一天 4 个并发有 search 限流风险。</li>
+<li>决策：只留列车级 step3_youdao_async（每天必跑、不受收件箱空影响、日志独立），不新建独立调度器（用户选&quot;暂不确定&quot;）。</li>
+<li>改动（bak 后缀 <code>.bak_20261210_1325~1328_dedup</code>）：handoff_flow.py 停 cmd_publish 第5步调用；techpoint_flow.py 停第5步 _call_venv(upload_youdao)。publish_3axis 只 import 函数非触发点未动。</li>
+<li>验证：py_compile 过、dry-run 不再启动有道、全链路仅剩 1 个可执行触发点。有道每天 2 次（早晚班车）。</li>
+</ul>
+<h1 id="2026-12-10-">2026-12-10 工作日志</h1>
+<h2 id="0009-amd-token-factory--wb-">00:09 AMD Token Factory 免费模型导入 WB 自定义模型</h2>
+<ul>
+<li>目标：<code>C:\Users\Administrator\.workbuddy\models.json</code>（WB 自定义模型，API key 明文）。</li>
+<li>判定：AMD 中国站 Radeon Cloud → Token Factory，<code>/v1/models</code> 返回 16 个模型全属免费池，<code>free</code> 字段恒 false 不可作为筛选依据（实测 + 官方文档 amd-aim.github.io/radeon-cloud-docs + llmpricing.dev/p/amd 交叉核对）。</li>
+<li>操作：Qwen4-35B-A3B 的 name 加 <code>[AMD]</code> 前缀、vendor 改 AMD（id/url/key 不动）；另导入 15 个 AMD 模型。总数 35→50，AMD 系列 16 条。</li>
+<li>校验：备份 <code>备份/models_20261210_000854.json.bak</code>（SHA256 一致）；回读无前缀 id/无重复；单次 chat/completions 实测 Qwen4-35B-A3B HTTP 200 正常返回。</li>
+<li>坑/注意：Clef/d3/d3-flash 是 decision 路由端点非对话模型（已按要求导入）；Qwen4 官方 vision=true 但用户手设为 supportsImages=false，本次未擅改；WB UI 需重启才生效。</li>
+<li>产物：<code>进度/进度_20261210_0009_AMD模型导入.md</code>、<code>进度/import_amd_models.py</code>、<code>进度/amd_models_raw.json</code>。</li>
+</ul>
+<h2 id="0018--3---qwen4-">00:18 用户修订：删 3 端点 + Qwen4 开图片</h2>
+<ul>
+<li>删 <code>Clef</code>/<code>d3</code>/<code>d3-flash</code>（decision 路由端点非对话模型）。按连根拔红线，除从 models.json 删，还在 <code>import_amd_models.py</code> 加 <code>EXCLUDE</code> 集合 + <code>SKIP-EXCLUDED</code> 分支，防重跑复活。</li>
+<li>Qwen4-35B-A3B <code>supportsImages</code> false→true，补 <code>caps.image=true</code>。</li>
+<li>校验：50→47 条，AMD 16→13，无重复/无前缀 id；带图实测 HTTP 200、image_tokens=64、答对红色。</li>
+<li>备份 <code>备份/models_20261210_001810.json.bak</code>；修订脚本 <code>进度/patch_amd_models.py</code>。</li>
+</ul>
+<h2 id="wb-intlwb-">wb-intl（WB 国际版）</h2>
+<blockquote>
+<p>数据源：D:\workspace\workbuddyai\2026-12-09-23-39-39.workbuddy-ai\memory\2026-12-10.md, D:\workspace\workbuddyai\2026-12-10-13-47-26.workbuddy-ai\memory\2026-12-10.md</p>
+</blockquote>
+<h2 id="heading">发布列车多端错乱排查（只读，未改任何代码）</h2>
+<p>排查对象：<code>D:\AI work\workbuddy\publish_train.py</code> + 4 端发布链路。</p>
+<h3 id="heading-1">已确认事实</h3>
+<ol>
+<li>
+<p><strong>重复发文（内容级错乱，12-05~12-09 连续 5 天）</strong></p>
+<ul>
+<li><code>publish_3axis_extra.py</code> 的 <code>build_articles()</code>（约 116-140 行）设计上&quot;工作日志轴优先复用日报&quot;：<code>{日期}_每日工作总结.md</code> 存在时，worklog 轴直接等于日报全文。</li>
+<li>实测 <code>daily-note-blog/_dailylog/YYYY-MM-DD-3axis-worklog.md</code> 与 <code>YYYY-MM-DD-daily-summary.md</code> 正文 diff 为空（仅 frontmatter 标题不同）；Gridea <code>YYMMDD多Agent工作日志.md</code> 正文首行是 <code># 每日工作总结 · ...</code>。</li>
+</ul>
+</li>
+<li>
+<p><strong>两个 Python 解释器导致论坛端行为不一致</strong></p>
+<ul>
+<li>计划任务 <code>WB_publish_train_2315</code> / <code>WB_publish_train_retry_1020</code> 用 uv python <code>cpython-3.12.15</code>，该环境 pycryptodome 直到 <strong>12-10 12:27</strong> 才装上 → step0c 在 import 论坛模块时 <code>ModuleNotFoundError: No module named 'Crypto'</code>，论坛端 12-02~12-10 九天没收到三轴。</li>
+<li>兜底自动化用 <code>binaries\python\envs\default\Scripts\python.exe</code>（有 Crypto）→ 10:05 论坛兜底能发，但发的是<strong>原始 memory 日志</strong>，不是三轴。</li>
+</ul>
+</li>
+<li>
+<p><strong>调度撞车</strong></p>
+<ul>
+<li>23:15 计划任务（含 step7 gridea_auto_sync）与自动化 <code>Gridea 自动同步（23:15）</code> 同刻 render+push 同一仓库。</li>
+<li>10:00 补总结 / 10:05 论坛兜底 / 10:15 有道兜底 / 10:20 列车 / 11:05 四端 failover 巡检，65 分钟内 5 个任务碰同一批仓库。</li>
+</ul>
+</li>
+<li>
+<p><strong>早班晚班同一天发两遍</strong></p>
+<ul>
+<li>step0 用 <code>SUMMARY_DATE</code>（早班=昨天），step0c 用 <code>TODAY</code>（两班都是今天）。早班发的是残缺稿，晚班博客/Gridea 覆盖成日报版，论坛/有道按标题幂等跳过 → 各端定格在不同版本。</li>
+</ul>
+</li>
+</ol>
+<h3 id="heading-2">历史成败</h3>
+<ul>
+<li>step3 有道：11-18 起连续 FAIL（23 天），靠 10:15 自动化兜着。</li>
+<li>step0c：12-02 起 9 天 FAIL；step1 handoff：12-03 起 8 天 FAIL（600s 超时）。</li>
+<li>12-10 早班 13 步只有 7 步 OK。</li>
+</ul>
+<h3 id="heading-3">待办（等用户拍板）</h3>
+<ul>
+<li>工作日志轴是否该等于日报（要不要恢复 8 平台分节原文）。</li>
+<li>统一解释器（把 pycryptodome 装到 uv python，或列车改用托管 venv）。</li>
+<li>关掉重复的 23:15 Gridea 自动化。</li>
+<li>step0c 是否改按 SUMMARY_DATE 走。</li>
+</ul>
+<hr />
+<h2 id="1445-1505---">14:45-15:05 晚班提前 + 超时治理</h2>
+<h3 id="heading-4">调度</h3>
+<ul>
+<li>计划任务 <code>WB_publish_train_2315</code> → 改名 <code>WB_publish_train_2245</code>，触发 22:45:00（+45s 随机延迟）。<br />
+用 Export-ScheduledTask → 改 StartBoundary → Register 新名 → Unregister 旧名，设置全保留。</li>
+<li>早班 retry 10:20 不变。</li>
+</ul>
+<h3 id="34-">耗时归因（34 次运行实测均值）</h3>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>平均</th>
+<th>最大</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>step3_youdao</td>
+<td><strong>1800s（100% 撞满超时，从未成功）</strong></td>
+<td>1805</td>
+</tr>
+<tr>
+<td>step1_handoff</td>
+<td>230s</td>
+<td>600</td>
+</tr>
+<tr>
+<td>step4_sync_logs</td>
+<td>86s（×2 次）</td>
+<td>606</td>
+</tr>
+<tr>
+<td>step0c</td>
+<td>109s</td>
+<td>1202</td>
+</tr>
+<tr>
+<td>其余</td>
+<td>&lt;40s</td>
+<td>—</td>
+</tr>
+<tr>
+<td>→ 真正发稿约 7 分钟，30-40 分钟里绝大部分是&quot;死等卡死进程&quot;。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="heading-5">根因</h3>
+<ol>
+<li><code>upload_youdao.py</code> 每次全量扫 <code>_dailylog</code>(163) + <code>_handoffs</code>(648×2 轴)，逐篇调 CLI 查重（2-5s/篇）→ 必然超时。</li>
+<li><code>handoff_flow.py</code> 内嵌有道同步（内层 timeout 900 &gt; 列车 step1 的 600）→ step1 天天被掐断。</li>
+<li><code>subprocess.run(timeout=)</code> 超时后子进程输出全丢 → 日志只有 TimeoutExpired，看不到卡点。</li>
+</ol>
+<h3 id="heading-6">改动</h3>
+<ol>
+<li><code>upload_youdao.py</code>：新增 <code>youdao_ledger.json</code> 本地台账 + <code>SINCE_DAYS=14</code> 增量窗口（<code>--all</code> 可全量）。<br />
+实测：待处理 800+ → 22 篇（16 WB + 6 AutoClaw），扫描 57s。</li>
+<li><code>publish_train.py</code>：<code>run()</code> 重构为 Popen + 实时落盘 <code>logs/steps/YYYY-MM-DD_stepX.log</code>
+<ul>
+<li><code>STALL_SECONDS=300</code> 卡死看门狗（连续 300s 无新输出即 kill）+ 硬超时兜底。<br />
+已用 4 条路径验证：正常 OK / 打印后卡死 8s 被杀且保留部分输出 / 全静默卡死 / 非零退出。</li>
+</ul>
+</li>
+<li>Gridea 兜底自动化 prompt 里的旧任务名同步更正。</li>
+</ol>
+<h2 id="1500-1520-inkstone-">15:00-15:20 Inkstone 三轴全发排查与修复</h2>
+<h3 id="11-15-">排查结论（用户问&quot;11-15 之前是三轴全发，现在搞不清&quot;）</h3>
+<ul>
+<li><code>inkstone_publish.py</code> 支持三轴：dailylog(工作日志) / handoff(项目流) / techpoint(技术点)，<br />
+但 <code>--axis</code> 只接受单值，且<strong>日常只有两个调用方各发一轴</strong>：<br />
+handoff_flow → <code>--axis handoff</code>；techpoint_flow → <code>--axis techpoint</code>；<strong>dailylog 轴没人发</strong>。</li>
+<li>dailylog 轴的 163 条全靠 11:40 的 failover 巡检补跑。</li>
+<li>更糟：handoff 收件箱为空时 step1 直接退出，连 handoff 轴也漏。</li>
+<li>台账实测：dailylog 163 / handoff 299 / techpoint 368 = 830 条。</li>
+<li>代码注释佐证&quot;11-15 之前&quot;：11-28 之前只扫 <code>_handoffs</code>，项目流停在 11-15、技术点停在 11-17（当时用户指出过）。</li>
+</ul>
+<h3 id="heading-7">改动</h3>
+<ol>
+<li><code>inkstone_publish.py</code>
+<ul>
+<li>新增 <code>--axis all</code>（三轴一次过，<strong>共用一次登录</strong>，避免连登 3 次触发 429）。</li>
+<li><code>AXIS_PATTERN</code> 补 <code>*-3axis-projects.md</code> / <code>*-3axis-techpoints.md</code> 到 <code>_handoffs</code> 根<br />
+—— 今天上午搬家后原规则扫不到新文件，属我自己引入的回归，已修。</li>
+<li>串轴修复：handoff 轴的 <code>*-handoff-*.md</code> 误捞 5 篇 techpoint 文档（同一篇会在两个文件夹各建一份），<br />
+现以 techpoint 优先排除。</li>
+</ul>
+</li>
+<li><code>slg_blog_publish.py</code>：同一套 AXIS_SOURCE/PATTERN，同步补 <code>_handoffs</code> 根 + 同样的串轴排除。</li>
+<li><code>publish_train.py</code>：新增 <code>step2b_inkstone_all</code>（<code>sync --axis all --trigger train</code>，硬超时 900s），<br />
+列车变 13 个同步步骤 + 1 异步。</li>
+</ol>
+<h3 id="heading-8">验证</h3>
+<ul>
+<li>桩件验证 <code>--axis all</code>：1 次登录，依次跑 工作日志 136 篇 / 项目流 299 篇 / 技术点 348 篇，每轴独立 20 篇熔断。</li>
+<li>真机登录未验成：本 shell 走沙箱代理，访问 blog.780.de5.net SSL 握手超时，需今晚列车实跑确认。</li>
+</ul>
+<h1 id="2026-12-10">2026-12-10</h1>
+<h2 id="lobsterai-">LobsterAI 三个日报定时任务停用（重复链路清理）</h2>
+<ul>
+<li>排查结论：12-09 两个任务失败 = <code>Scheduled task timed out</code>（300s / 600s），<strong>不是 429、不是模型失效</strong>（同模型 glm-5.3-flash 的 15:55 任务 16.5s 成功）。</li>
+<li>根因：LobsterAI agent 任务与 Windows 计划任务 <code>lobsterai_cloud_daily</code>（<code>cloud_daily.py auto</code>，14:45/15:30/15:55）<strong>完全重复</strong>。12-09 两份 update_daily.py 同时抢腾讯数据源，耗时从 12-08 的 7m13s 拖到 13m36s，agent 那份 600s 超时。</li>
+<li>14:45 任务另有个体问题：脚本 2s 跑完，但 agent 花 4 分钟翻历史样例排版，且 <code>read cloud_notify.py</code> 未带 offset，反复读第 1 行，始终读不到第 72 行 <code>compose_tail</code>。</li>
+<li>已执行：<code>enabled=0</code> + <code>state_json.nextRunAtMs=null</code> 停用
+<ul>
+<li>d0363f9b 主线尾盘潜伏-14:45</li>
+<li>1499da3c 每日涨停天梯-15:30</li>
+<li>f575030f 主线收盘报告-15:55</li>
+</ul>
+</li>
+<li>备份：<code>C:\Users\Administrator\AppData\Roaming\LobsterAI\lobsterai.sqlite.bak-disable3-20261210_0025</code>（sqlite backup API 一致性快照）</li>
+<li>保留唯一链路：Windows 任务 <code>lobsterai_cloud_daily</code> → <code>project/cloud_daily.py auto</code>，状态机 <code>.cloud_daily_state.json</code>，日志 <code>project/logs/cloud_daily.log</code>。</li>
+<li>保留的 LobsterAI 任务：<code>人生指南-每周更新存档</code>（周一 10:00，无重复）。</li>
+<li>注意：LobsterAI 桌面端 UI 有内存缓存，停用后需刷新任务页或重启应用才显示为关闭。</li>
+</ul>
+<h2 id="autoclaw-115autoclaw-115">autoclaw-115（AutoClaw 1.15）</h2>
+<blockquote>
+<p>数据源：无</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+<h2 id="au-intlautoclaw-">au-intl（AutoClaw 国际版）</h2>
+<blockquote>
+<p>数据源：无</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+<h2 id="lobsterailobsterai">lobsterai（LobsterAI）</h2>
+<blockquote>
+<p>数据源：无</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+<h2 id="loomyloomy">loomy（Loomy）</h2>
+<blockquote>
+<p>数据源：无</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+<h2 id="raccoon">raccoon（办公小浣熊）</h2>
+<blockquote>
+<p>数据源：无</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+<h2 id="dshdsh">dsh（DSH）</h2>
+<blockquote>
+<p>数据源：C:\Users\Administrator.dsh\sessions</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+
+  </div>
+
+  
+  <nav class="post-nav">
+    
+    <a href="/post/261210项目流/" class="post-nav-card post-nav-card--prev">
+      
+      <div class="post-nav-card__body">
+        <span class="post-nav-card__label meta-text">上一篇</span>
+        <span class="post-nav-card__title">项目流 · 2026-12-10</span>
+      </div>
+      <span class="post-nav-card__arrow">&larr;</span>
+    </a>
+    
+    
+    <a href="/post/261210多Agent工作日志/" class="post-nav-card post-nav-card--next">
+      <div class="post-nav-card__body">
+        <span class="post-nav-card__label meta-text">下一篇</span>
+        <span class="post-nav-card__title">多 Agent 工作日志 · 2026-12-10</span>
+      </div>
+      
+      <span class="post-nav-card__arrow">&rarr;</span>
+    </a>
+    
+  </nav>
+
+  
+  
+
+
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+
+    
+    
+    <nav class="footer-nav" aria-label="页脚导航">
+      
+      <a class="footer-nav__link" href="/">首页</a>
+      
+      <a class="footer-nav__link" href="/post">博客</a>
+      
+      <a class="footer-nav__link" href="/memos">闪念</a>
+      
+      <a class="footer-nav__link" href="/daily-note-blog/">归档</a>
+      
+      <a class="footer-nav__link" href="/tags">标签</a>
+      
+      <a class="footer-nav__link" href="/links">友链</a>
+      
+      <a class="footer-nav__link" href="/post/about">关于</a>
+      
+    </nav>
+    
+
+    
+    <div class="footer-social">
+      
+      
+      
+      <a class="footer-social__link" href="/feed.xml" aria-label="RSS">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6.18 15.64a2.18 2.18 0 110 4.36 2.18 2.18 0 010-4.36zM4 4.44A15.56 15.56 0 0119.56 20h-2.83A12.73 12.73 0 004 7.27V4.44zm0 5.66a9.9 9.9 0 019.9 9.9h-2.83A7.07 7.07 0 004 12.93V10.1z"/>
+        </svg>
+      </a>
+    </div>
+
+    
+    <div class="footer-copyright">
+      <p>&copy; 2026 W662000&#39;s Blog. All rights reserved.</p>
+    </div>
+
+    
+    
+    <div class="footer-custom">
+      Powered by Gridea Pro
+    </div>
+    
+
+    
+    <div class="footer-powered">
+      <span>Powered by <a href="https://gridea.pro" target="_blank" rel="noopener noreferrer">Gridea Pro</a></span>
+    </div>
+
+  </div>
+</footer>
+
+  
+  <div class="search-overlay" id="searchOverlay" style="display:none;">
+  <div class="search-modal">
+    <div class="search-header">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文章..." autocomplete="off" />
+      <span class="search-kbd">&#8984;K</span>
+      <button class="search-close" id="searchClose" type="button" aria-label="关闭搜索">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<script src="/scripts/search.js"></script>
+  
+
+  
+
+  
+
+  
+
+<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+</body>
+</html>
