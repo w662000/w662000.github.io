@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="stylesheet" href="/styles/main.min.css">
+
+
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+
+
+<style>:root { --heatmap-color: #39d353; }</style>
+
+
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('flavor-theme');
+      var theme = saved || 'dark';
+      if (theme === 'light') {
+        document.documentElement.classList.add('theme-light');
+      }
+    } catch (e) { }
+  })();
+</script>
+  <meta name="generator" content="Gridea Pro 0.0.0-dev">
+  <title>项目流 · 2026-12-16 | W662000&#39;s Blog</title>
+  
+<meta property="og:title" content="项目流 · 2026-12-16" />
+<meta property="og:type" content="article" />
+
+
+<meta name="description" content="wb-cn（WB 国内版） 数据源：D:\AI work\workbuddy\2026-12-15-20-12-53.workbuddy\memory\2026-12-16.md 10:45 复盘 loomy 的两版打分（国际版 89 / 国内版 69） loomy 评价：差距集中在自主闭环（3 vs 10）和交付成色（4 vs 9，debug 包不能覆盖安装）&amp;hellip;">
+<link rel="canonical" href="https://towertop.kdns.fr/post/261216项目流/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"项目流 · 2026-12-16","url":"https://towertop.kdns.fr/post/261216项目流/","description":"wb-cn（WB 国内版） 数据源：D:\\AI work\\workbuddy\\2026-12-15-20-12-53.workbuddy\\memory\\2026-12-16.md 10:45 复盘 loomy 的两版打分（国际版 89 / 国内版 69） loomy 评价：差距集中在自主闭环（3 vs 10）和交付成色（4 vs 9，debug 包不能覆盖安装）\u0026hellip;","datePublished":"2026-12-17T10:05:37+08:00","dateModified":"2026-12-17T10:05:37+08:00","author":{"@type":"Person","name":"W662000's Blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"W662000's Blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://towertop.kdns.fr","name":"W662000's Blog","position":1},{"@type":"ListItem","item":"https://towertop.kdns.fr/post/261216项目流/","name":"项目流 · 2026-12-16","position":2}]}</script>
+<meta property="og:title" content="项目流 · 2026-12-16">
+<meta property="og:description" content="wb-cn（WB 国内版） 数据源：D:\AI work\workbuddy\2026-12-15-20-12-53.workbuddy\memory\2026-12-16.md 10:45 复盘 loomy 的两版打分（国际版 89 / 国内版 69） loomy 评价：差距集中在自主闭环（3 vs 10）和交付成色（4 vs 9，debug 包不能覆盖安装）&amp;hellip;">
+<meta property="og:url" content="https://towertop.kdns.fr/post/261216项目流/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="W662000's Blog">
+<meta property="og:image" content="/images/avatar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://towertop.kdns.fr/post/261216项目流/">
+<meta name="twitter:title" content="项目流 · 2026-12-16">
+<meta name="twitter:description" content="wb-cn（WB 国内版） 数据源：D:\AI work\workbuddy\2026-12-15-20-12-53.workbuddy\memory\2026-12-16.md 10:45 复盘 loomy 的两版打分（国际版 89 / 国内版 69） loomy 评价：差距集中在自主闭环（3 vs 10）和交付成色（4 vs 9，debug 包不能覆盖安装）&amp;hellip;">
+<meta name="twitter:image" content="/images/avatar.png">
+</head>
+<body class="flavor-theme">
+
+  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <div class="top-bar">
+
+      
+      <div class="top-bar__left">
+        
+        <a href="https://towertop.kdns.fr" class="site-avatar-link" aria-label="返回首页">
+          <img class="site-avatar" src="/images/avatar.png" alt="W662000&#39;s Blog" />
+        </a>
+        
+        <a href="https://towertop.kdns.fr" class="site-name-link">W662000&#39;s Blog</a>
+      </div>
+
+      
+      <nav class="top-bar__nav" id="sectionBar">
+        
+        
+        <a class="nav-item" href="/">首页</a>
+        
+        <a class="nav-item" href="/post">博客</a>
+        
+        <a class="nav-item" href="/memos">闪念</a>
+        
+        <a class="nav-item" href="/daily-note-blog/">归档</a>
+        
+        <a class="nav-item" href="/tags">标签</a>
+        
+        <a class="nav-item" href="/links">友链</a>
+        
+        <a class="nav-item" href="/post/about">关于</a>
+        
+        
+      </nav>
+
+      
+      <div class="top-bar__right">
+        <button class="btn-icon btn-search search-btn" id="btnSearch" type="button" aria-label="搜索">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="btn-icon theme-toggle theme-toggle-sun" id="themeToggleSun" type="button"
+          aria-label="切换到浅色模式">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 1C12.5523 1 13 1.44772 13 2V4C13 4.55228 12.5523 5 12 5C11.4477 5 11 4.55228 11 4V2C11 1.44772 11.4477 1 12 1Z"></path>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12ZM12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9Z"></path>
+            <path d="M13 20C13 19.4477 12.5523 19 12 19C11.4477 19 11 19.4477 11 20V22C11 22.5523 11.4477 23 12 23C12.5523 23 13 22.5523 13 22V20Z"></path>
+            <path d="M4.22282 4.22289C4.61335 3.83236 5.24651 3.83236 5.63704 4.22289L7.04704 5.63289C7.43756 6.02341 7.43756 6.65658 7.04704 7.0471C6.65651 7.43762 6.02335 7.43762 5.63283 7.0471L4.22282 5.6371C3.8323 5.24658 3.8323 4.61341 4.22282 4.22289Z"></path>
+            <path d="M18.367 16.9529C17.9765 16.5623 17.3433 16.5623 16.9528 16.9529C16.5623 17.3434 16.5623 17.9766 16.9528 18.3671L18.3628 19.7771C18.7533 20.1676 19.3865 20.1676 19.777 19.7771C20.1675 19.3866 20.1675 18.7534 19.777 18.3629L18.367 16.9529Z"></path>
+            <path d="M1 12C1 11.4477 1.44772 11 2 11H4C4.55228 11 5 11.4477 5 12C5 12.5523 4.55228 13 4 13H2C1.44772 13 1 12.5523 1 12Z"></path>
+            <path d="M20 11C19.4477 11 19 11.4477 19 12C19 12.5523 19.4477 13 20 13H22C22.5523 13 23 12.5523 23 12C23 11.4477 22.5523 11 22 11H20Z"></path>
+            <path d="M7.04704 16.9529C7.43756 17.3434 7.43756 17.9766 7.04704 18.3671L5.63704 19.7771C5.24651 20.1676 4.61335 20.1676 4.22282 19.7771C3.8323 19.3866 3.8323 18.7534 4.22283 18.3629L5.63283 16.9529C6.02335 16.5623 6.65651 16.5623 7.04704 16.9529Z"></path>
+            <path d="M19.777 5.6371C20.1675 5.24657 20.1675 4.61341 19.777 4.22289C19.3865 3.83236 18.7533 3.83236 18.3628 4.22289L16.9528 5.63289C16.5623 6.02341 16.5623 6.65658 16.9528 7.0471C17.3433 7.43762 17.9765 7.43762 18.367 7.0471L19.777 5.6371Z"></path>
+          </svg>
+        </button>
+        <button class="btn-icon theme-toggle theme-toggle-moon" id="themeToggleMoon" type="button"
+          aria-label="切换到深色模式">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C10.0222 2 8.08879 2.58649 6.4443 3.6853C4.79981 4.78412 3.51809 6.3459 2.76121 8.17317C2.00433 10.0004 1.8063 12.0111 2.19215 13.9509C2.578 15.8907 3.53041 17.6725 4.92894 19.0711C6.32746 20.4696 8.10929 21.422 10.0491 21.8079C11.9889 22.1937 13.9996 21.9957 15.8268 21.2388C17.6541 20.4819 19.2159 19.2002 20.3147 17.5557C21.4135 15.9112 22 13.9778 22 12C22 11.5955 21.7564 11.2309 21.3827 11.0761C21.009 10.9213 20.5789 11.0069 20.2929 11.2929C19.287 12.2988 17.9226 12.864 16.5 12.864C15.0774 12.864 13.713 12.2988 12.7071 11.2929C11.7012 10.287 11.136 8.92261 11.136 7.5C11.136 6.07739 11.7012 4.71304 12.7071 3.70711C12.9931 3.42111 13.0787 2.99099 12.9239 2.61732C12.7691 2.24364 12.4045 2 12 2ZM7.55544 5.34824C8.27036 4.87055 9.05353 4.51389 9.87357 4.28778C9.39271 5.27979 9.13604 6.37666 9.13604 7.5C9.13604 9.45304 9.91189 11.3261 11.2929 12.7071C12.6739 14.0881 14.547 14.864 16.5 14.864C17.6233 14.864 18.7202 14.6073 19.7122 14.1264C19.4861 14.9465 19.1295 15.7296 18.6518 16.4446C17.7727 17.7602 16.5233 18.7855 15.0615 19.391C13.5997 19.9965 11.9911 20.155 10.4393 19.8463C8.88743 19.5376 7.46197 18.7757 6.34315 17.6569C5.21447 16.538 4.4624 15.1126 4.15372 13.5607C3.84504 12.0089 4.00347 10.4003 4.60897 8.93853C5.21447 7.47672 6.23985 6.22729 7.55544 5.34824Z"></path>
+            <path d="M19 2C19.5523 2 20 2.44772 20 3V4H21C21.5523 4 22 4.44772 22 5C22 5.55228 21.5523 6 21 6H20V7C20 7.55228 19.5523 8 19 8C18.4477 8 18 7.55228 18 7V6H17C16.4477 6 16 5.55228 16 5C16 4.44772 16.4477 4 17 4H18V3C18 2.44772 18.4477 2 19 2Z"></path>
+          </svg>
+        </button>
+        <button class="btn-icon btn-nav-toggle mobile-only" id="btnNavToggle" type="button" aria-label="切换导航">
+          <div class="hamburger" id="hamburger">
+            <span class="hamburger__line hamburger__line--top"></span>
+            <span class="hamburger__line hamburger__line--bottom"></span>
+          </div>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+
+<div class="header-spacer"></div>
+
+<script>
+(function(){
+  var btn = document.getElementById('btnNavToggle');
+  var nav = document.getElementById('sectionBar');
+  var hamburger = document.getElementById('hamburger');
+  if (btn && nav) {
+    btn.addEventListener('click', function(){
+      nav.classList.toggle('top-bar__nav--open');
+      if (hamburger) hamburger.classList.toggle('is-active');
+    });
+    nav.querySelectorAll('.nav-item').forEach(function(item){
+      item.addEventListener('click', function(){
+        nav.classList.remove('top-bar__nav--open');
+        if (hamburger) hamburger.classList.remove('is-active');
+      });
+    });
+  }
+
+  var root = document.documentElement;
+  var applyTheme = function(theme, persist){
+    if (theme === 'light') {
+      root.classList.add('theme-light');
+    } else {
+      root.classList.remove('theme-light');
+    }
+    if (persist) {
+      try { localStorage.setItem('flavor-theme', theme); } catch (e) {}
+    }
+  };
+  document.querySelectorAll('.theme-toggle').forEach(function(el){
+    el.addEventListener('click', function(){
+      applyTheme(root.classList.contains('theme-light') ? 'dark' : 'light', true);
+    });
+  });
+})();
+</script>
+
+  <main class="site-main" role="main">
+    
+<article class="article-container">
+  <header class="article-header">
+    <h1 class="article-title">项目流 · 2026-12-16</h1>
+    <div class="article-meta">
+      
+      <span class="article-meta__item">2026-12-17</span>
+      
+      <span class="article-meta__sep">·</span>
+      <span class="article-meta__item">7 分钟阅读</span>
+      
+    </div>
+    
+    <div class="article-header__tags">
+      
+      <a href="/tag/workbuddy/" class="tag-pill tag-pill--sm">workbuddy</a>
+      
+      <a href="/tag/3axis/" class="tag-pill tag-pill--sm">3axis</a>
+      
+    </div>
+    
+  </header>
+
+  
+
+  <div class="article-content">
+    <h2 id="wb-cnwb-">wb-cn（WB 国内版）</h2>
+<blockquote>
+<p>数据源：D:\AI work\workbuddy\2026-12-15-20-12-53.workbuddy\memory\2026-12-16.md</p>
+</blockquote>
+<h2 id="1045--loomy--89---69">10:45 复盘 loomy 的两版打分（国际版 89 / 国内版 69）</h2>
+<ul>
+<li>loomy 评价：差距集中在自主闭环（3 vs 10）和交付成色（4 vs 9，debug 包不能覆盖安装）。</li>
+<li>我独立核实 debug 签名问题：GitHub Actions 每次全新 runner、无固 debug.keystore → AGP 随机生成 → 签名不同 → Android 拒绝覆盖安装。T1（OpenWhispr commit 49642fa、prompt-float、stow、onestar、kyocera-pomodoro 多源一致），未找到 Google 官方直述，不标 T0。</li>
+<li>我认：① 第一轮把 push 丢回用户（态度）② debug 包（知识盲区，比偷懒更该补）③ 产物只验 PK 头没验 badging/签名/对齐 ④ 纯网址壳用 Capacitor 是杀鸡用牛刀（4MB vs 38KB）。</li>
+<li>我保留意见：loomy 第9步给 9 分称流水线是&quot;可持续资产&quot;——产出的包不能覆盖安装，资产价值打折，修好签名前不该满分。</li>
+<li>体会的元问题：遇事先套成熟框架而非想最小所需；执行串行等而非并行重叠。</li>
+<li>复盘文件：<code>进度/进度_20261216_1045_复盘loomy打分.md</code>。待用户拍板是否修正式签名。</li>
+</ul>
+<h2 id="1422-buddy-note-apk--">14:22 新任务：Buddy Note APK（五源标签 + 免登录）</h2>
+<ul>
+<li>需求：APK 名 Buddy Note，顶部「Buddy Note v1.0.0」，横向滑标签 Gridea/SLG WP/Inkstone/bbs1org/phpBB，点击 WebView 加载对应网址；SLG WP 和 Inkstone 要免登录（默认管理账号）。</li>
+<li>五网址（一手）：Gridea=https://towertop.kdns.fr/ ，SLG WP=https://slg.de5.net/ ，Inkstone=https://blog.780.de5.net/ ，bbs1org=https://w662002.my-place.us/ ，phpBB=https://w662002.my-place.us/AIblog/。</li>
+<li>凭据一手路径：SLG WP=<code>D:/workspace/autoclaw_zai/wp-kb/config.json</code>（wzatp2022 + app_password，仅 REST API 有效）；Inkstone=<code>D:/workspace/workbuddyai/2026-11-28-17-30-04/inkstone_owner_credentials.json</code>（inkstone/williamstone）。</li>
+<li>实测登录机制：Inkstone <code>POST /api/auth/login</code> + header <code>X-Inkstone-Client: 1</code> → 200 + <code>__Host-inkstone_session</code> cookie（90天）→ 可免登录。SLG WP 开 Force Login，应用密码 <code>-u</code> 访问前台仍 302、POST wp-login 失败（只有 test cookie），REST API 却 200 → <strong>应用密码进不了前台，需真实后台密码</strong>。本地+历史会话都搜过，无真实密码。</li>
+<li>工具链现成：国际版 <code>D:/workspace/workbuddyai/2026-12-15-20-14-14/android-build/toolchain</code>（无需重下 568MB）。</li>
+<li>状态：待用户定 SLG 方案（给真实密码 / 应用密码做内置阅读页 / 保持手动登录），其余四端无阻塞。</li>
+<li>用户选 SLG 方案：用应用密码做内置阅读页（不给真实密码）。</li>
+<li>完成：<code>buddy-note-apk/dist/BuddyNote-v1.0.0.apk</code>（46KB，正式签名 v2+v3，非 debuggable，自绘便签图标）。
+<ul>
+<li>MainActivity：顶部标题 + 横向五标签 + WebView；Inkstone 后台 POST 登录注入 <code>__Host-inkstone_session</code> cookie 免登录；SLG 用应用密码 + 浏览器 UA 调 REST 渲染内置阅读页。</li>
+<li>关键坑：SLG 的 <code>/wp-json/wp/v2/posts</code> <strong>必须带浏览器 UA</strong> 否则 WAF 401（发布脚本一直带 UA 所以正常）；应用密码 users/me 200 但前台/wp-login 进不去。</li>
+<li>用 NetCheck.java（同 App 的 HttpURLConnection 栈）实测两条链路均 200，非仅 curl。</li>
+<li>工具链复用国际版 568MB 目录（绝对路径，junction 没建成）；凭据明文内置 APK（README 已警示勿外发）；未真机实测。</li>
+</ul>
+</li>
+<li>进度文件：<code>进度/进度_20261216_1422_BuddyNote APK.md</code>（完成）。</li>
+</ul>
+<h2 id="1603-buddy-note-v101-">16:03 Buddy Note v1.0.1 重新生成</h2>
+<ul>
+<li>应用户要求升版到 1.0.1：versionCode 2→3、versionName 1.0.0→1.0.1、顶部可见标题改 &ldquo;Buddy Note v1.0.1&rdquo;、build.sh VERSION_NAME、README 全部同步。</li>
+<li>用户诉求只有&quot;1.0.1版&quot;，我按一致性把可见标题也升了（否则界面 1.0.0 却叫 1.0.1 会矛盾）。</li>
+<li>构建+验证通过：dex 仅含 &ldquo;Buddy Note v1.0.1&rdquo;（无 1.0.0），content 布局 (IIF) 首参 iconst_m1(-1=MATCH_PARENT)，v2/v3 签名有效。</li>
+<li>产物：dist/BuddyNote-v1.0.1.apk（46,294 字节，2026-12-16 16:03）。旧 v1.0.0 包保留可回退。</li>
+</ul>
+<h2 id="wb-intlwb-">wb-intl（WB 国际版）</h2>
+<blockquote>
+<p>数据源：D:\workspace\workbuddyai\2026-12-15-20-14-14.workbuddy-ai\memory\2026-12-16.md, D:\workspace\workbuddyai\automation-2026-12-02-13-55-27.workbuddy-ai\memory\2026-12-16.md</p>
+</blockquote>
+<h2 id="wb--apk-vs--apk-">WB 国内版 APK vs 国际版 APK 对比分析</h2>
+<ul>
+<li>需求：对比 WB 国内版（会话 4c155496）为观云天气生成的 APK 与本会话（8ca3d09a）APK 的体积差异原因、流程优劣，产出可转发给国内版的报告。</li>
+<li>国内版产物：<code>D:/AI work/workbuddy/2026-12-15-20-12-53/weather-apk/output/app-debug.apk</code>，4,121,109 B（3.93 MB），Capacitor 8.7.1 + Gradle + GitHub Actions 云端 assembleDebug，debug key 签名、debuggable=true、默认 Capacitor 蓝 X 图标/启动图、包名 com.w662000.weather、targetSdk 36、6 个 dex/5007 类/46138 方法引用（主 dex）。</li>
+<li>国际版产物：<code>观云天气-v1.0.0.apk</code> 38,013 B（37 KB），手写 aapt2+javac+d8+zipalign+apksigner 零依赖壳，自签 release key v2+v3、非 debuggable、自绘图标、包名 com.guanyun.weather、targetSdk 34、1 dex/10 类/147 方法。</li>
+<li>体积差 108× 主因：Kotlin+AndroidX 全家桶（~3.2MB 压缩）+ debug 不裁剪 + 默认模板资源（0.74MB）；报告：<code>APK对比-WB国内版vs国际版.md</code>（工作区根目录）；拆包原始数据在 <code>wb_apk_dump/</code>。</li>
+<li>结论：小/快/可控/可发版 → 国际版方案优；工程化/可扩展/跟进新系统 → 国内版 Capacitor+CI 路线优。给国内版 4 条改进：换图标启动图、release 签名+shrink、补断网页/外链/状态栏、真机验证。</li>
+</ul>
+<h2 id="1100-automation-8aa7b322">11:00 自启动巡检（automation 8aa7b322）</h2>
+<ul>
+<li>autostatch_hourly_audit.py 第 164 次执行，exit 0，PENDING=112（与 12-15 起完全一致，零新增）。</li>
+<li>本轮刷新 last_seen：port_change|8870、unmanaged|8855、wd_dash_mismatch 到 11:01:05；8855 仍不在看门狗。</li>
+<li>已交付 自启动新项目待确认.html；未 resolve，未改任何受保护文件。</li>
+</ul>
+<h2 id="autoclaw-115autoclaw-115">autoclaw-115（AutoClaw 1.15）</h2>
+<blockquote>
+<p>数据源：无</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+<h2 id="au-intlautoclaw-">au-intl（AutoClaw 国际版）</h2>
+<blockquote>
+<p>数据源：无</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+<h2 id="lobsterailobsterai">lobsterai（LobsterAI）</h2>
+<blockquote>
+<p>数据源：无</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+<h2 id="loomyloomy">loomy（Loomy）</h2>
+<blockquote>
+<p>数据源：无</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+<h2 id="raccoon">raccoon（办公小浣熊）</h2>
+<blockquote>
+<p>数据源：无</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+<h2 id="dshdsh">dsh（DSH）</h2>
+<blockquote>
+<p>数据源：C:\Users\Administrator.dsh\sessions</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+
+  </div>
+
+  
+  <nav class="post-nav">
+    
+    <div class="post-nav-card post-nav-card--empty">
+      <div class="post-nav-card__body">
+        <span class="post-nav-card__label meta-text">上一篇</span>
+        <span class="post-nav-card__empty-text">没有上一篇了~</span>
+      </div>
+    </div>
+    
+    
+    <a href="/post/261216技术点/" class="post-nav-card post-nav-card--next">
+      <div class="post-nav-card__body">
+        <span class="post-nav-card__label meta-text">下一篇</span>
+        <span class="post-nav-card__title">技术点 · 2026-12-16</span>
+      </div>
+      
+      <span class="post-nav-card__arrow">&rarr;</span>
+    </a>
+    
+  </nav>
+
+  
+  
+
+
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+
+    
+    
+    <nav class="footer-nav" aria-label="页脚导航">
+      
+      <a class="footer-nav__link" href="/">首页</a>
+      
+      <a class="footer-nav__link" href="/post">博客</a>
+      
+      <a class="footer-nav__link" href="/memos">闪念</a>
+      
+      <a class="footer-nav__link" href="/daily-note-blog/">归档</a>
+      
+      <a class="footer-nav__link" href="/tags">标签</a>
+      
+      <a class="footer-nav__link" href="/links">友链</a>
+      
+      <a class="footer-nav__link" href="/post/about">关于</a>
+      
+    </nav>
+    
+
+    
+    <div class="footer-social">
+      
+      
+      
+      <a class="footer-social__link" href="/feed.xml" aria-label="RSS">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6.18 15.64a2.18 2.18 0 110 4.36 2.18 2.18 0 010-4.36zM4 4.44A15.56 15.56 0 0119.56 20h-2.83A12.73 12.73 0 004 7.27V4.44zm0 5.66a9.9 9.9 0 019.9 9.9h-2.83A7.07 7.07 0 004 12.93V10.1z"/>
+        </svg>
+      </a>
+    </div>
+
+    
+    <div class="footer-copyright">
+      <p>&copy; 2026 W662000&#39;s Blog. All rights reserved.</p>
+    </div>
+
+    
+    
+    <div class="footer-custom">
+      Powered by Gridea Pro
+    </div>
+    
+
+    
+    <div class="footer-powered">
+      <span>Powered by <a href="https://gridea.pro" target="_blank" rel="noopener noreferrer">Gridea Pro</a></span>
+    </div>
+
+  </div>
+</footer>
+
+  
+  <div class="search-overlay" id="searchOverlay" style="display:none;">
+  <div class="search-modal">
+    <div class="search-header">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文章..." autocomplete="off" />
+      <span class="search-kbd">&#8984;K</span>
+      <button class="search-close" id="searchClose" type="button" aria-label="关闭搜索">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<script src="/scripts/search.js"></script>
+  
+
+  
+
+  
+
+  
+
+<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+</body>
+</html>

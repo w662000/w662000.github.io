@@ -178,10 +178,42 @@
     
     <article class="post-card post-card--list">
   <div class="post-card__body">
-    <a href="/post/2026-07-19-techpoint-yunnan-housing/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">技术点 · yunnan-housing</h3>
+    <a href="/post/2026-07-26-techpoint-bbs1org-mcp/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">技术点 · bbs1org-mcp（免费 PHP 主机论坛 + 插件式 MCP 知识库）</h3>
     </a>
-    <a href="/post/2026-07-19-techpoint-yunnan-housing/" class="post-card__excerpt clamp-2">
+    <a href="/post/2026-07-26-techpoint-bbs1org-mcp/" class="post-card__excerpt clamp-2">
+      选型项
+选定
+落选
+选型依据
+
+
+
+
+免费主机
+my-place.us（iFastNet）
+其他免费 PHP 主机
+提供 PHP+MySQL，成本 0，可装论坛（T1）
+
+
+论坛
+bbs1org 极简 PHP 论坛（单文件 294KB...
+    </a>
+    <div class="post-card__meta meta-text">
+      2026-08-17
+      
+    </div>
+  </div>
+  
+</article>
+
+    
+    <article class="post-card post-card--list">
+  <div class="post-card__body">
+    <a href="/post/2026-08-04-techpoint-china-stock-data-kekewater_china-stock-d/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">技术点 · china-stock-data（@kekewater/china-stock-data）用法大全</h3>
+    </a>
+    <a href="/post/2026-08-04-techpoint-china-stock-data-kekewater_china-stock-d/" class="post-card__excerpt clamp-2">
       选型项
 选定
 落选
@@ -190,15 +222,72 @@
 
 
 
-云端运行时
-Cloudflare Workers
-自建 VPS / 云函数
-免运维、免费额度足、自带 Cron Trigger（T1 实测）
+接口形态
+CLI 子命令（china_stock.py &amp;lt;cmd&amp;gt; &amp;lt;args&amp;gt;，16 个子命令）
+Python 库 import / 常驻服务
+Agent 侧调用只需拼一行命...
+    </a>
+    <div class="post-card__meta meta-text">
+      2026-08-17
+      
+    </div>
+  </div>
+  
+</article>
+
+    
+    <article class="post-card post-card--list">
+  <div class="post-card__body">
+    <a href="/post/2026-07-26-techpoint-gaming4free-singbox/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">技术点 · gaming4free-singbox（受限游戏 VPS 二进制入口注入，技术成功但封号）</h3>
+    </a>
+    <a href="/post/2026-07-26-techpoint-gaming4free-singbox/" class="post-card__excerpt clamp-2">
+      选型项
+选定
+落选
+选型依据
 
 
-数据库
-D1（SQLite）
-KV 直存 / 外部 M...
+
+
+平台
+Gaming4Free（翼龙面板游戏 VPS）
+Wispbyte / Serv00 / Oracle
+比 Wispbyte 大方 5 倍、可多开端口铺多协议（但只适合真玩游戏）
+
+
+代理内核...
+    </a>
+    <div class="post-card__meta meta-text">
+      2026-08-17
+      
+    </div>
+  </div>
+  
+</article>
+
+    
+    <article class="post-card post-card--list">
+  <div class="post-card__body">
+    <a href="/post/2026-07-26-techpoint-phpbb-mcp/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">技术点 · phpbb-mcp（phpBB 子目录安装 + 平铺单文件 MCP 扩展）</h3>
+    </a>
+    <a href="/post/2026-07-26-techpoint-phpbb-mcp/" class="post-card__excerpt clamp-2">
+      选型项
+选定
+落选
+选型依据
+
+
+
+
+论坛
+phpBB 3.3（Softaculous 一键装，子目录 /AIblog）
+bbs1org
+需要真·无限级子版块（bbs1org 是扁平结构，无 parent_id）（T1）
+
+
+MCP ...
     </a>
     <div class="post-card__meta meta-text">
       2026-08-17
@@ -243,13 +332,26 @@ KV 直存 / 外部 M...
     
     <article class="post-card post-card--list">
   <div class="post-card__body">
-    <a href="/post/2026-08-12-techpoint-autoclaw-2026-08-12/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">技术点 · AutoClaw 2026-08-12</h3>
+    <a href="/post/2026-07-26-techpoint-serv00-monitor/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">技术点 · serv00-monitor（GitHub Actions 云端常驻探测 + 邮箱自动注册）</h3>
     </a>
-    <a href="/post/2026-08-12-techpoint-autoclaw-2026-08-12/" class="post-card__excerpt clamp-2">
-      用户反馈&amp;quot;昨天部署的系统还有错误&amp;quot;，排查发现 4 个叠加问题：
+    <a href="/post/2026-07-26-techpoint-serv00-monitor/" class="post-card__excerpt clamp-2">
+      选型项
+选定
+落选
+选型依据
 
-现象：内核 uptime 39 分钟不变，但 systemd (PID 1) 每 1-3 分钟重启一次（apport socket 反复 Close...
+
+
+
+调度
+GitHub Actions（cron 每 10 分钟）
+本机探测脚本 + 弹窗
+云端常驻、不依赖本机 24h 开机；本机沙箱无外网（T1）
+
+
+通知通道
+126 邮箱（SMTP_SSL +...
     </a>
     <div class="post-card__meta meta-text">
       2026-08-17
@@ -326,15 +428,13 @@ B 计划：Cynefin 判域...
     
     <article class="post-card post-card--list">
   <div class="post-card__body">
-    <a href="/post/2026-08-15-techpoint-hermes-8787-端口-mcp-连接失败-诊断-修正版-2026-08-1/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">技术点 · Hermes 8787 端口 MCP 连接失败 — 诊断（修正版 2026-08-15 16_27）</h3>
+    <a href="/post/2026-08-12-techpoint-autoclaw-2026-08-12/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">技术点 · AutoClaw 2026-08-12</h3>
     </a>
-    <a href="/post/2026-08-15-techpoint-hermes-8787-端口-mcp-连接失败-诊断-修正版-2026-08-1/" class="post-card__excerpt clamp-2">
-      系统：Hermes AI Gateway / WebUI 双壳架构。
-端口角色：
+    <a href="/post/2026-08-12-techpoint-autoclaw-2026-08-12/" class="post-card__excerpt clamp-2">
+      用户反馈&amp;quot;昨天部署的系统还有错误&amp;quot;，排查发现 4 个叠加问题：
 
-8787：Python webui（D:\hermes-webui\server.py），只读展示 MCP 状态；
-8650：Node webui（n...
+现象：内核 uptime 39 分钟不变，但 systemd (PID 1) 每 1-3 分钟重启一次（apport socket 反复 Close...
     </a>
     <div class="post-card__meta meta-text">
       2026-08-17
@@ -365,69 +465,6 @@ B 计划：Cynefin 判域...
 
 skill 目录
 C:\Users\Ad...
-    </a>
-    <div class="post-card__meta meta-text">
-      2026-08-16
-      
-    </div>
-  </div>
-  
-</article>
-
-    
-    <article class="post-card post-card--list">
-  <div class="post-card__body">
-    <a href="/post/260816-复盘-au-autoclaw-的-handoff-生成流程与效果/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">交接文档 · 复盘：au（autoclaw）的 handoff 生成流程与效果 · 2026-08-16</h3>
-    </a>
-    <a href="/post/260816-复盘-au-autoclaw-的-handoff-生成流程与效果/" class="post-card__excerpt clamp-2">
-      日期：2026-08-16
-状态：✅ 已完结（scan 自动收集）
-来源：2026-08-16-10-57-55\复盘_au_handoff流程_20260816.md
-
-
-日志源定位：os.walk+glob 扫两时代日志——Ope...
-    </a>
-    <div class="post-card__meta meta-text">
-      2026-08-16
-      
-    </div>
-  </div>
-  
-</article>
-
-    
-    <article class="post-card post-card--list">
-  <div class="post-card__body">
-    <a href="/post/260812-autoclaw-茅台600519分析报告-20260811/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">交接文档 · autoclaw-茅台600519分析报告-20260811 · 2026-08-12</h3>
-    </a>
-    <a href="/post/260812-autoclaw-茅台600519分析报告-20260811/" class="post-card__excerpt clamp-2">
-      日期：2026-08-12
-状态：✅ 已完结（新方法重生成）
-来源：handoff\bak\260812_autoclaw-茅台600519分析报告-20260811_handoff.md（编码探测：utf-8）
-投资建议：卖出（减持...
-    </a>
-    <div class="post-card__meta meta-text">
-      2026-08-16
-      
-    </div>
-  </div>
-  
-</article>
-
-    
-    <article class="post-card post-card--list">
-  <div class="post-card__body">
-    <a href="/post/260812-autoclaw-模型能力清单_2026-08-06/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">交接文档 · autoclaw-模型能力清单_2026-08-06 · 2026-08-12</h3>
-    </a>
-    <a href="/post/260812-autoclaw-模型能力清单_2026-08-06/" class="post-card__excerpt clamp-2">
-      日期：2026-08-12
-状态：✅ 已完结（新方法重生成）
-来源：handoff\bak\260812_autoclaw-模型能力清单_2026-08-06_handoff.md（编码探测：utf-8）
-模型总数：79
-支持图片输入...
     </a>
     <div class="post-card__meta meta-text">
       2026-08-16
