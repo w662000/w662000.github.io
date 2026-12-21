@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+
+<link rel="stylesheet" href="/styles/base.css">
+<link rel="stylesheet" href="/styles/layout.css">
+<link rel="stylesheet" href="/styles/components.css">
+<link rel="stylesheet" href="/styles/article.css">
+<link rel="stylesheet" href="/styles/pages.css">
+<link rel="stylesheet" href="/styles/comments.css">
+<link rel="stylesheet" href="/styles/utilities.css">
+<link rel="stylesheet" href="/styles/responsive.css">
+
+
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+
+
+<style>:root { --heatmap-color: #39d353; }</style>
+
+
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('flavor-theme');
+      var theme = saved || 'dark';
+      if (theme === 'light') {
+        document.documentElement.classList.add('theme-light');
+      }
+    } catch (e) { }
+  })();
+</script>
+  <meta name="generator" content="Gridea Pro 0.0.0-dev">
+  <title>技术点 · 2026-12-20 | W662000&#39;s Blog</title>
+  
+<meta property="og:title" content="技术点 · 2026-12-20" />
+<meta property="og:type" content="article" />
+
+
+<meta name="description" content="wb-cn（WB 国内版） 数据源：D:\AI work\workbuddy\2026-12-20-11-13-24.workbuddy\memory\2026-12-20.md context-mode 安装到 WB 国内版 + 国际版（完成） 项目：mksglu/context-mode（npm context-mode v2.2.22，ELv2），本地&amp;hellip;">
+<link rel="canonical" href="https://towertop.kdns.fr/post/261220技术点/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"技术点 · 2026-12-20","url":"https://towertop.kdns.fr/post/261220技术点/","description":"wb-cn（WB 国内版） 数据源：D:\\AI work\\workbuddy\\2026-12-20-11-13-24.workbuddy\\memory\\2026-12-20.md context-mode 安装到 WB 国内版 + 国际版（完成） 项目：mksglu/context-mode（npm context-mode v2.2.22，ELv2），本地\u0026hellip;","datePublished":"2026-12-21T10:36:23+08:00","dateModified":"2026-12-21T10:36:23+08:00","author":{"@type":"Person","name":"W662000's Blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"W662000's Blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://towertop.kdns.fr","name":"W662000's Blog","position":1},{"@type":"ListItem","item":"https://towertop.kdns.fr/post/261220技术点/","name":"技术点 · 2026-12-20","position":2}]}</script>
+<meta property="og:title" content="技术点 · 2026-12-20">
+<meta property="og:description" content="wb-cn（WB 国内版） 数据源：D:\AI work\workbuddy\2026-12-20-11-13-24.workbuddy\memory\2026-12-20.md context-mode 安装到 WB 国内版 + 国际版（完成） 项目：mksglu/context-mode（npm context-mode v2.2.22，ELv2），本地&amp;hellip;">
+<meta property="og:url" content="https://towertop.kdns.fr/post/261220技术点/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="W662000's Blog">
+<meta property="og:image" content="/images/avatar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://towertop.kdns.fr/post/261220技术点/">
+<meta name="twitter:title" content="技术点 · 2026-12-20">
+<meta name="twitter:description" content="wb-cn（WB 国内版） 数据源：D:\AI work\workbuddy\2026-12-20-11-13-24.workbuddy\memory\2026-12-20.md context-mode 安装到 WB 国内版 + 国际版（完成） 项目：mksglu/context-mode（npm context-mode v2.2.22，ELv2），本地&amp;hellip;">
+<meta name="twitter:image" content="/images/avatar.png">
+</head>
+<body class="flavor-theme">
+
+  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <div class="top-bar">
+
+      
+      <div class="top-bar__left">
+        
+        <a href="https://towertop.kdns.fr" class="site-avatar-link" aria-label="返回首页">
+          <img class="site-avatar" src="/images/avatar.png" alt="W662000&#39;s Blog" />
+        </a>
+        
+        <a href="https://towertop.kdns.fr" class="site-name-link">W662000&#39;s Blog</a>
+      </div>
+
+      
+      <nav class="top-bar__nav" id="sectionBar">
+        
+        
+        <a class="nav-item" href="/">首页</a>
+        
+        <a class="nav-item" href="/post">博客</a>
+        
+        <a class="nav-item" href="/memos">闪念</a>
+        
+        <a class="nav-item" href="/daily-note-blog/">归档</a>
+        
+        <a class="nav-item" href="/tags">标签</a>
+        
+        <a class="nav-item" href="/links">友链</a>
+        
+        <a class="nav-item" href="/post/about">关于</a>
+        
+        
+      </nav>
+
+      
+      <div class="top-bar__right">
+        <button class="btn-icon btn-search search-btn" id="btnSearch" type="button" aria-label="搜索">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="btn-icon theme-toggle theme-toggle-sun" id="themeToggleSun" type="button"
+          aria-label="切换到浅色模式">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 1C12.5523 1 13 1.44772 13 2V4C13 4.55228 12.5523 5 12 5C11.4477 5 11 4.55228 11 4V2C11 1.44772 11.4477 1 12 1Z"></path>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12ZM12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9Z"></path>
+            <path d="M13 20C13 19.4477 12.5523 19 12 19C11.4477 19 11 19.4477 11 20V22C11 22.5523 11.4477 23 12 23C12.5523 23 13 22.5523 13 22V20Z"></path>
+            <path d="M4.22282 4.22289C4.61335 3.83236 5.24651 3.83236 5.63704 4.22289L7.04704 5.63289C7.43756 6.02341 7.43756 6.65658 7.04704 7.0471C6.65651 7.43762 6.02335 7.43762 5.63283 7.0471L4.22282 5.6371C3.8323 5.24658 3.8323 4.61341 4.22282 4.22289Z"></path>
+            <path d="M18.367 16.9529C17.9765 16.5623 17.3433 16.5623 16.9528 16.9529C16.5623 17.3434 16.5623 17.9766 16.9528 18.3671L18.3628 19.7771C18.7533 20.1676 19.3865 20.1676 19.777 19.7771C20.1675 19.3866 20.1675 18.7534 19.777 18.3629L18.367 16.9529Z"></path>
+            <path d="M1 12C1 11.4477 1.44772 11 2 11H4C4.55228 11 5 11.4477 5 12C5 12.5523 4.55228 13 4 13H2C1.44772 13 1 12.5523 1 12Z"></path>
+            <path d="M20 11C19.4477 11 19 11.4477 19 12C19 12.5523 19.4477 13 20 13H22C22.5523 13 23 12.5523 23 12C23 11.4477 22.5523 11 22 11H20Z"></path>
+            <path d="M7.04704 16.9529C7.43756 17.3434 7.43756 17.9766 7.04704 18.3671L5.63704 19.7771C5.24651 20.1676 4.61335 20.1676 4.22282 19.7771C3.8323 19.3866 3.8323 18.7534 4.22283 18.3629L5.63283 16.9529C6.02335 16.5623 6.65651 16.5623 7.04704 16.9529Z"></path>
+            <path d="M19.777 5.6371C20.1675 5.24657 20.1675 4.61341 19.777 4.22289C19.3865 3.83236 18.7533 3.83236 18.3628 4.22289L16.9528 5.63289C16.5623 6.02341 16.5623 6.65658 16.9528 7.0471C17.3433 7.43762 17.9765 7.43762 18.367 7.0471L19.777 5.6371Z"></path>
+          </svg>
+        </button>
+        <button class="btn-icon theme-toggle theme-toggle-moon" id="themeToggleMoon" type="button"
+          aria-label="切换到深色模式">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C10.0222 2 8.08879 2.58649 6.4443 3.6853C4.79981 4.78412 3.51809 6.3459 2.76121 8.17317C2.00433 10.0004 1.8063 12.0111 2.19215 13.9509C2.578 15.8907 3.53041 17.6725 4.92894 19.0711C6.32746 20.4696 8.10929 21.422 10.0491 21.8079C11.9889 22.1937 13.9996 21.9957 15.8268 21.2388C17.6541 20.4819 19.2159 19.2002 20.3147 17.5557C21.4135 15.9112 22 13.9778 22 12C22 11.5955 21.7564 11.2309 21.3827 11.0761C21.009 10.9213 20.5789 11.0069 20.2929 11.2929C19.287 12.2988 17.9226 12.864 16.5 12.864C15.0774 12.864 13.713 12.2988 12.7071 11.2929C11.7012 10.287 11.136 8.92261 11.136 7.5C11.136 6.07739 11.7012 4.71304 12.7071 3.70711C12.9931 3.42111 13.0787 2.99099 12.9239 2.61732C12.7691 2.24364 12.4045 2 12 2ZM7.55544 5.34824C8.27036 4.87055 9.05353 4.51389 9.87357 4.28778C9.39271 5.27979 9.13604 6.37666 9.13604 7.5C9.13604 9.45304 9.91189 11.3261 11.2929 12.7071C12.6739 14.0881 14.547 14.864 16.5 14.864C17.6233 14.864 18.7202 14.6073 19.7122 14.1264C19.4861 14.9465 19.1295 15.7296 18.6518 16.4446C17.7727 17.7602 16.5233 18.7855 15.0615 19.391C13.5997 19.9965 11.9911 20.155 10.4393 19.8463C8.88743 19.5376 7.46197 18.7757 6.34315 17.6569C5.21447 16.538 4.4624 15.1126 4.15372 13.5607C3.84504 12.0089 4.00347 10.4003 4.60897 8.93853C5.21447 7.47672 6.23985 6.22729 7.55544 5.34824Z"></path>
+            <path d="M19 2C19.5523 2 20 2.44772 20 3V4H21C21.5523 4 22 4.44772 22 5C22 5.55228 21.5523 6 21 6H20V7C20 7.55228 19.5523 8 19 8C18.4477 8 18 7.55228 18 7V6H17C16.4477 6 16 5.55228 16 5C16 4.44772 16.4477 4 17 4H18V3C18 2.44772 18.4477 2 19 2Z"></path>
+          </svg>
+        </button>
+        <button class="btn-icon btn-nav-toggle mobile-only" id="btnNavToggle" type="button" aria-label="切换导航">
+          <div class="hamburger" id="hamburger">
+            <span class="hamburger__line hamburger__line--top"></span>
+            <span class="hamburger__line hamburger__line--bottom"></span>
+          </div>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+
+<div class="header-spacer"></div>
+
+<script>
+(function(){
+  var btn = document.getElementById('btnNavToggle');
+  var nav = document.getElementById('sectionBar');
+  var hamburger = document.getElementById('hamburger');
+  if (btn && nav) {
+    btn.addEventListener('click', function(){
+      nav.classList.toggle('top-bar__nav--open');
+      if (hamburger) hamburger.classList.toggle('is-active');
+    });
+    nav.querySelectorAll('.nav-item').forEach(function(item){
+      item.addEventListener('click', function(){
+        nav.classList.remove('top-bar__nav--open');
+        if (hamburger) hamburger.classList.remove('is-active');
+      });
+    });
+  }
+
+  var root = document.documentElement;
+  var applyTheme = function(theme, persist){
+    if (theme === 'light') {
+      root.classList.add('theme-light');
+    } else {
+      root.classList.remove('theme-light');
+    }
+    if (persist) {
+      try { localStorage.setItem('flavor-theme', theme); } catch (e) {}
+    }
+  };
+  document.querySelectorAll('.theme-toggle').forEach(function(el){
+    el.addEventListener('click', function(){
+      applyTheme(root.classList.contains('theme-light') ? 'dark' : 'light', true);
+    });
+  });
+})();
+</script>
+
+  <main class="site-main" role="main">
+    
+<article class="article-container">
+  <header class="article-header">
+    <h1 class="article-title">技术点 · 2026-12-20</h1>
+    <div class="article-meta">
+      
+      <span class="article-meta__item">2026-12-21</span>
+      
+      <span class="article-meta__sep">·</span>
+      <span class="article-meta__item">11 分钟阅读</span>
+      
+    </div>
+    
+    <div class="article-header__tags">
+      
+      <a href="/tag/workbuddy/" class="tag-pill tag-pill--sm">workbuddy</a>
+      
+      <a href="/tag/3axis/" class="tag-pill tag-pill--sm">3axis</a>
+      
+    </div>
+    
+  </header>
+
+  
+
+  <div class="article-content">
+    <h2 id="wb-cnwb-">wb-cn（WB 国内版）</h2>
+<blockquote>
+<p>数据源：D:\AI work\workbuddy\2026-12-20-11-13-24.workbuddy\memory\2026-12-20.md</p>
+</blockquote>
+<h2 id="context-mode--wb---">context-mode 安装到 WB 国内版 + 国际版（完成）</h2>
+<ul>
+<li>项目：mksglu/context-mode（npm <code>context-mode</code> v2.2.22，ELv2），本地 MCP，把大工具输出存 SQLite FTS5、模型只拿精简结果。</li>
+<li>官方支持 11 家 agent，<strong>不含 WB / DSH</strong>；但源码允许未知 host 跑 MCP server（仅跳过 hook）。实测 <code>--agent workbuddy</code> 握手成功。</li>
+<li>本机 Node：选用 <code>C:\Users\Administrator\AppData\Roaming\npm\node.exe</code> v24.22.3（全局 npm prefix，稳定）；另备 v24.19.0（managed / hermes）。要求 node&gt;=24.15.0。</li>
+<li>已全局安装：<code>AppData\Roaming\npm\node_modules\context-mode</code>（cli.mjs + server.mjs）。</li>
+<li>配置：两版 mcp.json 各加 <code>context-mode</code>（command=上述 node.exe，args=[server.mjs, &ndash;agent, workbuddy]），保留原条目：
+<ul>
+<li>国内版 <code>C:\Users\Administrator\.workbuddy\mcp.json</code>（7 个 server）</li>
+<li>国际版 <code>C:\Users\Administrator\.workbuddy-ai\mcp.json</code>（3 个 server）</li>
+<li>备份后缀 <code>.bak-contextmode-20261220_111756</code></li>
+</ul>
+</li>
+<li>验证：stdio 握手 initialize OK + tools/list 9 个工具（ctx_execute/batch/index/search/resume/stats/doctor/upgrade/purge）。</li>
+<li>限制：无 hook 自动拦截（需提示词驱动）；ctx_execute 非强隔离沙箱；重启 WB 生效。</li>
+<li>详细进度见 <code>进度/进度_20261220_1120_contextmode安装.md</code>。</li>
+</ul>
+<h2 id="context-mode--dsh--lobsterai">context-mode 接入 DSH + LobsterAI（完成，待重启生效）</h2>
+<ul>
+<li>DSH/LobsterAI 用 <strong>YAML <code>cordis.patch.yml</code></strong>（<code>cordis.yml</code> 是空入口，注释明确 edit patch），不是 WB 的 JSON。</li>
+<li>DSH mcp-client 插件 <code>@deepseek-ai/dsh-mcp-client@0.2.3-alpha.4</code> 原生支持 stdio（源码 case &ldquo;stdio&rdquo; + README 官方 YAML 样例）。</li>
+<li>LobsterAI 升级版确为 DSH 底座：<code>AppData/Roaming/LobsterAI/dsh-profile/profiles/lobsterai/</code> 是 DSH profile，bundle peerDeps 含 dsh-mcp-client，日志有 <code>[DSH:stderr]</code>。</li>
+<li>配置：两份 <code>cordis.patch.yml</code> 各追加 <code>- insert:</code> 块（id=mcp-context-mode, serverName=context-mode, transport=stdio, command=AppData node.exe v24.22.3, args=[server.mjs, &ndash;agent, workbuddy], startupTimeoutMs=30000）。
+<ul>
+<li><code>C:\Users\Administrator\.dsh\profiles\web\cordis.patch.yml</code>（8→9 条）</li>
+<li><code>C:\Users\Administrator\AppData\Roaming\LobsterAI\dsh-profile\profiles\lobsterai\cordis.patch.yml</code>（1→2 条）</li>
+<li>备份后缀 <code>.bak-contextmode-20261220_112400</code></li>
+</ul>
+</li>
+<li><strong>两个关键坑</strong>：① 新增条目必须 <code>- insert:</code>，顶层 <code>- id:</code> 会报 <code>entry not found</code>（app-boot 源码 7204-7207 确认）；② YAML Windows 路径必须<strong>单引号</strong>，双引号会让 <code>\U</code> 当 Unicode 转义报 <code>Invalid escape sequence</code>。</li>
+<li>验证：yaml + js-yaml 双解析通过；原样命令握手两份都 OK 各 9 工具；HMR 日志 <code>entry not found</code> 报错停止。</li>
+<li>重启后验证（11:35，✅ 通过）：用户 11:28 重启后，查 Win32_Process 发现 3 个 context-mode server 子进程稳定</li>
+</ul>
+<blockquote>
+<p>…本 Agent 段落已截断，完整版见博客。</p>
+</blockquote>
+<h2 id="wb-intlwb-">wb-intl（WB 国际版）</h2>
+<blockquote>
+<p>数据源：D:\workspace\workbuddyai\2026-12-20-12-11-00.workbuddy-ai\memory\2026-12-20.md, D:\workspace\workbuddyai\2026-12-20-14-06-31.workbuddy-ai\memory\2026-12-20.md</p>
+</blockquote>
+<h2 id="tampermonkey-">篡改猴(Tampermonkey) 恢复</h2>
+<ul>
+<li>国际版 profile：C:/Users/Administrator/AppData/Local/Tabbit/User Data\Default；油猴扩展 id iikmkjmpaadaobahmlepeloendndfphd (5.5.1)，脚本数据存于 Local Extension Settings&lt;id&gt;（LevelDB，key 形如 !extdb.@meta#uuid / @source#uuid / @st#uuid / @ext#uuid:hash）。国际版该目录只剩心跳元数据（7 键，0 脚本）。</li>
+<li>国内版 profile：C:/Users/Administrator/AppData/Local/Tabbit Browser\User Data\Default 的同名目录有完整库（93 键，13 脚本，最后更新 12-13）。</li>
+<li>恢复方式：关掉 Tabbit 后整目录替换（保留 CURRENT/MANIFEST-000001/000004.log/000005.ldb，跳过 LOCK）。备份在 D:/workspace/workbuddyai/2026-12-20-14-11-38/.tools/tm_restore/backup_intl_20261220_145702。</li>
+<li>旧备份 zip：D:/HDDownload/tampermonkey-backup-chrome-2026-11-26T07-37-22-068Z.zip（17 脚本，含 5 个不在国内版库里的：Immersive Translate、网页中英双显互译、柒灵全能视频下载器、💯懒人专用系列、最新爱奇艺…解析）。</li>
+</ul>
+<h2 id="dtabbitpluginsbackup">插件备份（D:/TabbitPluginsBackup）</h2>
+<ul>
+<li>用户要求&quot;把这些插件在D盘新建个文件夹专门备份&quot;→ 建 D:/TabbitPluginsBackup（20.8MB），脚本 .tools/make_plugin_backup.py。</li>
+<li>结构：tampermonkey/scripts（13 个 .user.js，12 个有源码 + 7ktTube 无源码占位 txt）、tampermonkey/meta（13 个 JSON：meta/re/st/uid/资源）、tampermonkey/raw_leveldb（000004.log/000005.ldb/CURRENT/MANIFEST-000001）、tampermonkey/old_zip_2026-11-26（zip 原件+解压 104 文件）、extensions/extensions_list.md|json（25 个扩展，i18n 名称已解析）、extensions/tampermonkey_extension_5.5.1（篡改猴扩展本体 87 文件）、README.md、backup_manifest.json。</li>
+<li>24 个其他扩展本体（共 1.09GB，AdBlock 351MB/Adblock Plus 345MB 等）未复制，只列清单。</li>
+</ul>
+<h2 id="heading">插件清理（用户确认&quot;国际版全部大插件&quot;）</h2>
+<ul>
+<li>Tabbit 关闭后纯后台执行 <code>.tools/cleanup_extensions.py</code>：14 个扩展（AdBlock 364.2MB、ABP 345.5MB、智Tool 97.8MB、uBlock 26.8MB、DeepSider 19.6MB、沙拉查词 18.3MB、迅雷×2 21MB、其它禁用小扩展等）本体+Local/Sync Extension Settings+IndexedDB 共 22 个路径先备份到 D:/TabbitPluginsBackup/extensions/removed_from_c（校验 0 失败）再永久删除，释放 896.8MB；国际版 Extensions 从 1093MB 降到 208.9MB，剩 11 扩展。</li>
+<li>未改 Secure Preferences（改 MAC 错会导致全部扩展配置重置）；启动后扩展页可能显示&quot;已损坏&quot;，需手动点移除。</li>
+<li>报告：D:/TabbitPluginsBackup/清理报告.md。</li>
+<li>扫描到的其它大件（未动）：Edge Extensions 1097.6MB（ABP 664.8MB 含旧版 4.53.0_0 329.1MB 残留）、国内版 Tabbit Extensions 878MB、旧 profile <code>Tabbit/Default</code> 618.5MB（11-22 旧数据，需确认）、crx 缓存 401.5MB、LocalAgent workspace-dependencies 1302MB（AI 运行依赖不可删）。</li>
+<li>20:00 用户要求&quot;清 Edge和</li>
+</ul>
+<blockquote>
+<p>…本 Agent 段落已截断，完整版见博客。</p>
+</blockquote>
+<h2 id="autoclaw-115autoclaw-115">autoclaw-115（AutoClaw 1.15）</h2>
+<blockquote>
+<p>数据源：无</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+<h2 id="au-intlautoclaw-">au-intl（AutoClaw 国际版）</h2>
+<blockquote>
+<p>数据源：无</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+<h2 id="lobsterailobsterai">lobsterai（LobsterAI）</h2>
+<blockquote>
+<p>数据源：无</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+<h2 id="loomyloomy">loomy（Loomy）</h2>
+<blockquote>
+<p>数据源：无</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+<h2 id="raccoon">raccoon（办公小浣熊）</h2>
+<blockquote>
+<p>数据源：无</p>
+</blockquote>
+<p>（该 Agent 当天日志中未检出此类段落）</p>
+<h2 id="dshdsh">dsh（DSH）</h2>
+<blockquote>
+<p>数据源：C:\Users\Administrator.dsh\sessions--D-AI<del>0020work-deepseekharness&ndash;\session-be6ca22f-1da7-42ad-9b68-ea39c1a0d52e\session.v4.jsonl.zstd, C:\Users\Administrator.dsh\sessions--D-AI</del>0020work-deepseekharness&ndash;\session-86f9023d-2f7d-4a36-9818-d3927e59c1e2\session.v4.jsonl.zstd</p>
+</blockquote>
+<h2 id="---2--24-dsh-">- 当日会话 2 个，对话消息 24 条（DSH 会话轨迹原文）：</h2>
+<ul>
+<li>会话 session-be6ca22f-1da7-42…｜Semalt FreeAI模型介绍｜cwd=D:\AI work\deepseekharness
+<ul>
+<li>[用户] 你是哪个模型 能干什么</li>
+<li>[用户] <system-reminder><br />
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.</li>
+</ul>
+</li>
+</ul>
+<p>Instructions from: ~/.dsh/AGENTS.md</p>
+<h1 id="dsh-">DSH 全局常驻指令</h1>
+<h2 id="-id-">会话 ID 尾标</h2>
+<p>每轮答复的最后一行必须是：<code>【dsh会话ID&lt;完整会话ID&gt;】</code></p>
+<p>获取方式（整个会话只做一次，之后直接复用记住的 ID）：</p>
+<p><strong>首选——读环境变量（零依赖，一条命令）</strong>：用你可用的命令工具执行：</p>
+<pre><code>$env:DSH_SESSION_ID
+</code></pre>
+<p>输出的就是当前会话 ID（形如 <code>session-xxx</code>），直接取用，不需要跑任何脚本。</p>
+<p><strong>备选——独立 Python 脚本</strong>（仅当环境变量不存在时用）：</p>
+<pre><code>&quot;C:/Users/Administrator/AppData/Roaming/uv/python/cpython-3.12.15-windows-x86_64-none/python.exe&quot; &quot;C:/Users/Administrator/.dsh/skills/agent-session-id/scripts/get_session_id.py&quot; --agent dsh
+</code></pre>
+<p>输出 <code>dsh|session-xxx</code>，取 <code>|</code> 后的完整 ID。这是系统级独立 Python，不要用 WorkBuddy 的 <code>.workbuddy\binaries</code> 下面的 python（sandbox 会拒绝）。</p>
+<p>规则：</p>
+<ul>
+<li>两个路径都是绝对路径，照抄，不要改写格式、不要纠结斜杠方向。</li>
+<li>拿不到 ID 时才写 <code>【dsh会话ID&lt;读取失败&gt;】</code>，禁止编造或复制别的 agent 的 ID。</li>
+<li>本规则只约束主 agent；agent-teams 的队员（T1–T4 等）不加尾标，避免污染报告正文。</li>
+<li>这条尾标只是附加标记，不要为了它反复试错超过 2 次；拿不到就标记失败，继续回答用户问题本身。</li>
+</ul>
+<h2 id="--python-2026-12-07-">🐍 独立 Python 铁律（2026-12-07 用户定死）</h2>
+<p>写/改/跑任何用户业务 Python 脚本（自启动/计划任务/cron prompt/subprocess/常驻服务）一律用 uv 独立 Python 绝对路径，禁用一切 agent 目录下的版本化自带 Python（<code>&lt;agent&gt;\binaries\python\versions\&lt;版本&gt;</code>）——agent 升级换路径会造成大面积脚本任务失败：</p>
+<ul>
+<li>前台: <code>C:/Users/Administrator/AppData/Roaming/uv/python/cpython-3.12.15-windows-x86_64-none/python.exe</code></li>
+<li>常驻无窗口: <code>C:/Users/Administrator/AppData/Roaming/uv/python/cpython-3.12.15-windows-x86_64-none/pythonw.exe</code><br />
+权威路径源=启动文件夹 VBS；存量自查 <code>grep -rn &quot;binaries.python&quot; &lt;项目&gt;</code>。完整规则见本机 skill <code>standalone-python-rule</code>（已分发 9 端）。</li>
+</ul>
+</system-reminder>
+  - [用户] <system-reminder>
+The following information describes your current session:
+<p>Current working directory: &ldquo;D:\AI work\deepseekharness&rdquo;.</p>
+<p>Current DSH file policy: workspace-</p>
+<blockquote>
+<p>…本 Agent 段落已截断，完整版见博客。</p>
+</blockquote>
+
+  </div>
+
+  
+  <nav class="post-nav">
+    
+    <a href="/post/261220项目流/" class="post-nav-card post-nav-card--prev">
+      
+      <div class="post-nav-card__body">
+        <span class="post-nav-card__label meta-text">上一篇</span>
+        <span class="post-nav-card__title">项目流 · 2026-12-20</span>
+      </div>
+      <span class="post-nav-card__arrow">&larr;</span>
+    </a>
+    
+    
+    <a href="/post/261220多Agent工作日志/" class="post-nav-card post-nav-card--next">
+      <div class="post-nav-card__body">
+        <span class="post-nav-card__label meta-text">下一篇</span>
+        <span class="post-nav-card__title">多 Agent 工作日志 · 2026-12-20</span>
+      </div>
+      
+      <span class="post-nav-card__arrow">&rarr;</span>
+    </a>
+    
+  </nav>
+
+  
+  
+
+
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+
+    
+    
+    <nav class="footer-nav" aria-label="页脚导航">
+      
+      <a class="footer-nav__link" href="/">首页</a>
+      
+      <a class="footer-nav__link" href="/post">博客</a>
+      
+      <a class="footer-nav__link" href="/memos">闪念</a>
+      
+      <a class="footer-nav__link" href="/daily-note-blog/">归档</a>
+      
+      <a class="footer-nav__link" href="/tags">标签</a>
+      
+      <a class="footer-nav__link" href="/links">友链</a>
+      
+      <a class="footer-nav__link" href="/post/about">关于</a>
+      
+    </nav>
+    
+
+    
+    <div class="footer-social">
+      
+      
+      
+      <a class="footer-social__link" href="/feed.xml" aria-label="RSS">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6.18 15.64a2.18 2.18 0 110 4.36 2.18 2.18 0 010-4.36zM4 4.44A15.56 15.56 0 0119.56 20h-2.83A12.73 12.73 0 004 7.27V4.44zm0 5.66a9.9 9.9 0 019.9 9.9h-2.83A7.07 7.07 0 004 12.93V10.1z"/>
+        </svg>
+      </a>
+    </div>
+
+    
+    <div class="footer-copyright">
+      <p>&copy; 2026 W662000&#39;s Blog. All rights reserved.</p>
+    </div>
+
+    
+    
+    <div class="footer-custom">
+      Powered by Gridea Pro
+    </div>
+    
+
+    
+    <div class="footer-powered">
+      <span>Powered by <a href="https://gridea.pro" target="_blank" rel="noopener noreferrer">Gridea Pro</a></span>
+    </div>
+
+  </div>
+</footer>
+
+  
+  <div class="search-overlay" id="searchOverlay" style="display:none;">
+  <div class="search-modal">
+    <div class="search-header">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文章..." autocomplete="off" />
+      <span class="search-kbd">&#8984;K</span>
+      <button class="search-close" id="searchClose" type="button" aria-label="关闭搜索">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<script src="/scripts/search.js"></script>
+  
+
+  
+
+  
+
+  
+
+<script>console.log("\n%c ✦ Gridea Pro v0.0.0-dev %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+</body>
+</html>
