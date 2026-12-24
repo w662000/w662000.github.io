@@ -4,7 +4,16 @@
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
-<link rel="stylesheet" href="/styles/main.min.css">
+
+
+<link rel="stylesheet" href="/styles/base.css">
+<link rel="stylesheet" href="/styles/layout.css">
+<link rel="stylesheet" href="/styles/components.css">
+<link rel="stylesheet" href="/styles/article.css">
+<link rel="stylesheet" href="/styles/pages.css">
+<link rel="stylesheet" href="/styles/comments.css">
+<link rel="stylesheet" href="/styles/utilities.css">
+<link rel="stylesheet" href="/styles/responsive.css">
 
 
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
@@ -35,7 +44,7 @@
 
 <meta name="description" content="多 Agent 每日工作日志 · 2026-12-23 机器汇总（模型不可用，原文按 agent 分节保留，未做润色） 一、WB 国内版（wb-cn） 数据源：D:\AI work\workbuddy\2026-12-23-10-49-03.workbuddy\memory\2026-12-23.md, D:\AI work\workbuddy\2026-12-2&amp;hellip;">
 <link rel="canonical" href="https://towertop.kdns.fr/post/261223多Agent工作日志/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"多 Agent 工作日志 · 2026-12-23","url":"https://towertop.kdns.fr/post/261223多Agent工作日志/","description":"多 Agent 每日工作日志 · 2026-12-23 机器汇总（模型不可用，原文按 agent 分节保留，未做润色） 一、WB 国内版（wb-cn） 数据源：D:\\AI work\\workbuddy\\2026-12-23-10-49-03.workbuddy\\memory\\2026-12-23.md, D:\\AI work\\workbuddy\\2026-12-2\u0026hellip;","datePublished":"2026-12-23T22:59:39+08:00","dateModified":"2026-12-23T22:59:39+08:00","author":{"@type":"Person","name":"W662000's Blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"W662000's Blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"多 Agent 工作日志 · 2026-12-23","url":"https://towertop.kdns.fr/post/261223多Agent工作日志/","description":"多 Agent 每日工作日志 · 2026-12-23 机器汇总（模型不可用，原文按 agent 分节保留，未做润色） 一、WB 国内版（wb-cn） 数据源：D:\\AI work\\workbuddy\\2026-12-23-10-49-03.workbuddy\\memory\\2026-12-23.md, D:\\AI work\\workbuddy\\2026-12-2\u0026hellip;","datePublished":"2026-12-24T10:45:50+08:00","dateModified":"2026-12-24T10:45:50+08:00","author":{"@type":"Person","name":"W662000's Blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"W662000's Blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://towertop.kdns.fr","name":"W662000's Blog","position":1},{"@type":"ListItem","item":"https://towertop.kdns.fr/post/261223多Agent工作日志/","name":"多 Agent 工作日志 · 2026-12-23","position":2}]}</script>
 <meta property="og:title" content="多 Agent 工作日志 · 2026-12-23">
 <meta property="og:description" content="多 Agent 每日工作日志 · 2026-12-23 机器汇总（模型不可用，原文按 agent 分节保留，未做润色） 一、WB 国内版（wb-cn） 数据源：D:\AI work\workbuddy\2026-12-23-10-49-03.workbuddy\memory\2026-12-23.md, D:\AI work\workbuddy\2026-12-2&amp;hellip;">
@@ -175,10 +184,10 @@
     <h1 class="article-title">多 Agent 工作日志 · 2026-12-23</h1>
     <div class="article-meta">
       
-      <span class="article-meta__item">2026-12-23</span>
+      <span class="article-meta__item">2026-12-24</span>
       
       <span class="article-meta__sep">·</span>
-      <span class="article-meta__item">30 分钟阅读</span>
+      <span class="article-meta__item">36 分钟阅读</span>
       
     </div>
     
@@ -307,6 +316,26 @@
 <p>数据源：D:\workspace\workbuddyai\2026-10-29-16-13-56.workbuddy-ai\memory\2026-12-23.md, D:\workspace\workbuddyai\2026-12-23-15-30-31.workbuddy-ai\memory\2026-12-23.md</p>
 </blockquote>
 <h1 id="2026-12-23">2026-12-23</h1>
+<ul>
+<li>用户申请了 Bot-Hosting.net 免费套餐（256MB RAM / 25% CPU / 512MB 盘 / 1部署 / 每4天手动续期），想部署代理节点、一键部署。</li>
+<li>调研结论：首选 GitHub <code>KJGX66F/bot-hosting-vless</code>（501 stars，Node.js 脚本拉 sing-box 1.9.3 + cloudflared 临时隧道，监听 <code>SERVER_PORT</code>，路径 <code>/vless-ws</code>）。坑：config.json 里默认 uuid 是 <code>&quot;你的uuid&quot;</code> 字符串不会自动替换；每次重启 trycloudflare 域名会变；二进制改名 <code>web</code>/<code>npm-runner</code> 规避进程名检测。可用免费域名 <code>xxx.apps.bot-hosting.cloud</code>（转发到 SERVER_PORT）做 VLESS+WS+TLS 省去 CF Worker。</li>
+<li>规则风险：法律条款 /legal 5.1 未直接禁个人代理，但官方文档 /docs/rules/what-is-not-allowed 禁“转发他人流量的代理/VPN服务”（陌生人流量、转售算违规），自用相对低风险，公开分享/多人用有封号风险。自动检测看进程名和出站连接数/目标。</li>
+<li>4天续期：到期前3天解锁续期按钮，逾期暂停+3天宽限期后删数据。</li>
+<li>用户选定 UUID <code>acd75bdf-0e28-471f-b756-2d342a8f99a5</code>，节点备注名 <code>uucloud</code>。已基于 KJGX66F 打包定制版到 <code>D:\workspace\workbuddyai\2026-12-23-22-36-17\bot-hosting-vless-uucloud.zip</code>（预填 UUID、支持 <code>UUID</code> 和 <code>PUBLIC_DOMAIN</code> 环境变量、节点名带 uucloud，启动即打印直连链接）。Bot-Hosting 官方 API 前缀 <code>https://bot-hosting.net/api/v1</code>，Bearer <code>bhk_</code> key 在 <code>https://bot-hosting.net/dash/developer</code> 创建。</li>
+<li>已通过官方 API 完成部署并实测连通：deployment id <code>e3bb38f6-74fc-44f1-af51-14d0b224f309</code>，名称 <code>uucloud-node</code>，节点机 <code>fi22</code>（赫尔辛基，IP 157.180.7.37，公网端口 25023），固定域名 <code>https://uucloud.apps.bot-hosting.cloud</code>（slug 别名，canonical 为 <code>ghl564xtig.apps.bot-hosting.cloud</code>），已设环境变量 <code>UUID</code> 和 <code>PUBLIC_DOMAIN</code>。<code>https://uucloud.apps.bot-hosting.cloud/vless-ws</code> 和 <code>http://157.180.7.37:25023/vless-ws</code> 均从本机外部测试返回 <code>101 Switching Protocols</code>（WS 握手成功）。trycloudflare 临时隧道域名外部测试不通/不稳，仅作附带。续期每 4 天手动一次（到期前 3 天按钮解锁）。注意 PS5.1 的 <code>Get-Content -Raw</code> 返回 PSObject 带 PSDrive 属性，转 JSON 前必须 <code>[string][IO.File]::ReadAllText(...)</code>。</li>
+<li>排障：uucloud-IP 非加密直连在 v2rayN 测延迟失败，根因是本地 Xray 26.10.10 硬限制 <code>vless without TLS or other encryption is prohibited unless the server address is a private IP or domain</code>（填域名解析到公网 IP 也拒），不是端口不通（curl 测 157.180.7.37:25023 仍 101）。用户主力用第一条 <code>uucloud</code>（<code>uucloud.apps.bot-hosting.cloud:443</code> TLS，正常），非加密直连备用可走 sing-box 客户端内核（1.14.3 支持）。v2rayN 路径 <code>D:\Program Files\v2rayN-windows-64-desktop\v2rayN-windows-64\</code>。</li>
+<li>自动续期双保险（用户选定“flankeling 加固版云端 + 本机浏览器/定时检查”）：
+<ul>
+<li>官方规则 T0（<code>bot-hosting.net/docs/guides/renew-free-subscription</code>）：手动续期在左侧「账单」<code>https://bot-hosting.net/dash/billings</code> → Renew free plan → Bot check → Renew for 4 days。剩余 ≤3 天开放（约续完 1 天后可再续），逾期停机+3天宽限期后删数据。官方明确拒绝脚本续期（<code>Automatic renewals are not allowed</code>），<code>bhk_</code> API key 不能续期。</li>
+<li>云端：新建私有仓库 <code>https://github.com/w662000/bot-hosting-auto-renew</code>（本机 gh 登录账号 <code>w662000</code>），代码来自 <code>flankeling/Auto-Renew-Bothosting-Secure</code>（SHA <code>f9f0f2e</code>），已修原版“失败也 return 0 假成功”bug（改成失败 <code>sys.exit(1)</code>），cron 改为 UTC <code>0 23,11 * * *</code>（北京每天 07:00、19:00）。待填 Secrets：<code>EMAIL</code>、<code>PASSWORD</code>（可选 <code>NODE_LINK</code>）。注意本机 git push 直连 github.com 不通且 <code>.gitconfig</code> 配了失效代理 <code>127.0.0.1:7897</code>，推代码需走 <code>gh api</code> Contents API。</li>
+<li>本地看门狗：<code>D:\workspace\workbuddyai\tools\bh_renew_watchdog.py</code>（uv 独立 pythonw 运行），由 schtasks <code>BotHostingRenewWatchdog_1000</code>（每天10:00）和 <code>BotHostingRenewWatchdog_2230</code>（每天22:30）触发。检查 gh Actions 最近成功记录（30h内）+ 节点 HTTP 探活（&lt;500 在线），异常时用 <code>D:\workspace\workbuddyai\tools\send_hoody_mail.py</code> 发 126 告警邮件（20h 节流）。日志 <code>bh_watchdog.log</code>。</li>
+</ul>
+</li>
+<li>实测结果：云端 Actions 试跑（run 51377262678）在登录页 Turnstile 失败（出口为 Azure 机房 IP <code>20.115.229.183</code>，点 5 次不过，<code>/login?error=disconnect</code>），验证无住宅代理机房 IP 过不了 CF 盾；修好的退出码正确让 step 6 报 failure（不再假绿灯）。Secrets 已写入（EMAIL=wxatp2022@gmail.com，PASSWORD 已在 GitHub Secrets）。如需云端跑通须配住宅代理 <code>NODE_LINK</code>。</li>
+<li>本机 Tabbit CLI 方案已替代原看门狗主逻辑并实测通过：<code>tabbit-cli.exe</code> 在 <code>%LOCALAPPDATA%\Tabbit\LocalAgent\bin\tabbit-cli.exe</code>，实例 selector <code>125F55F41898B816@Default</code>（用户日常 Tabbit，只有 Default profile）。用 <code>nodejs --task bh-renew-watchdog --timeout-ms 45000</code> + <code>finish --task ...</code> 后台开临时页 goto <code>/dash/billings</code> 读完即 <code>page.close()</code>（实测 5 秒、不动用户原标签页）。页面真实文案：中文 <code>2026年12月27日 到期</code>、冷却按钮 <code>22:40:05 后可续期</code>（不是英文 Renew in）。看门狗 v2 优先走 Tabbit CLI 读真实到期日+冷却，Tabbit 不可用才回退 gh Actions；探活改为普通 GET 判 <code>&lt;500</code>（节点在线返回 404，无 Upgrade 头避免挂起超时）。</li>
+<li>用户最终拍板（12-24 00:13）：保留云端 GitHub Actions 每天 07:00/19:00（UTC <code>0 23,11 * * *</code>）继续跑；新增<strong>本机 Tabbit CLI 自动点按钮兜底</strong>：脚本 <code>D:\workspace\workbuddyai\tools\bh_tabbit_renew.py</code>（task 名 <code>bh-tabbit-autorenew</code>，超时 150s），schtasks <code>BotHostingTabbitAutoRenew_0800/2000/2300</code>（每天 08:00、20:00、23:00，<code>pythonw.exe</code>）。逻辑：先查冷却（匹配中文 <code>\d+:\d+:\d+ 后可续期</code> 或英文 <code>Renew in</code>）→ 冷却中直接关页跳过（12-24 00:14 实测 cooldown 跳过且临时页无残留）；窗口开放才点外部续期按钮→<code>page.mouse.click</code> 点 Turnstile iframe 左侧 4 次尝试→点 <code>Renew for 4 days</code>→刷新验证冷却生效。成功发 126 邮件通知；失败/<code>need_human</code> 保留标签页并 <code>bringToFront()</code> 给用户手动点，发 126 邮件（与看门狗共用 <code>bh_watchdog_state.json</code> 的 <code>renew_problem</code> 键做 20h 节流，日志 <code>bh_autorenew.log</code>）。冷却今晚（12-24）约 22:50 结束，首次真实点击预计在 12-24 23:00 发生。</li>
+</ul>
+<h1 id="2026-12-23-1">2026-12-23</h1>
 <h2 id="ego-lite-cpu-100-">ego lite CPU 100% 排查</h2>
 <ul>
 <li>ego lite 0.6.5.39（Chromium 158）由 wb 国内版 agent 在 WorkBuddy 沙箱内拉起，20:42-20:47 连续 3 次崩溃，dump 签名一致：FATAL gpu_data_manager_impl_private.cc:385 &ldquo;GPU process isn&rsquo;t usable. Goodbye.&quot;（GPU 进程 exit_code=5，软件 GL 也崩）；历史 12/4、12/7、12/11 dump 同一签名。</li>
@@ -367,14 +396,6 @@
 <li>本机 <code>faster-whisper</code> 只在 <code>D:\hermes-agent\venv\Scripts\python.exe</code>（1.2.1 + onnxruntime + av）；<code>~/.cache/huggingface</code> 里 whisper-small 快照是 0 字节空壳，需重下（~466MB，单连接 ~150KB/s 很慢，多线程可到 ~1.7MB/s）。本次已按用户要求放弃 ASR。</li>
 </ul>
 <p>补充：应用户要求，已把英文自动翻译轨逐字稿回译成中文，存 <code>reports/赴日打工的年轻人_端传媒_中文逐字稿.txt</code>（带时间戳，非原声原句，人名音译）。中文/繁体字幕轨 <code>zh-Hans</code>/<code>zh-Hant</code> 仍 429。</p>
-<h1 id="2026-12-23-1">2026-12-23</h1>
-<ul>
-<li>用户申请了 Bot-Hosting.net 免费套餐（256MB RAM / 25% CPU / 512MB 盘 / 1部署 / 每4天手动续期），想部署代理节点、一键部署。</li>
-<li>调研结论：首选 GitHub <code>KJGX66F/bot-hosting-vless</code>（501 stars，Node.js 脚本拉 sing-box 1.9.3 + cloudflared 临时隧道，监听 <code>SERVER_PORT</code>，路径 <code>/vless-ws</code>）。坑：config.json 里默认 uuid 是 <code>&quot;你的uuid&quot;</code> 字符串不会自动替换；每次重启 trycloudflare 域名会变；二进制改名 <code>web</code>/<code>npm-runner</code> 规避进程名检测。可用免费域名 <code>xxx.apps.bot-hosting.cloud</code>（转发到 SERVER_PORT）做 VLESS+WS+TLS 省去 CF Worker。</li>
-<li>规则风险：法律条款 /legal 5.1 未直接禁个人代理，但官方文档 /docs/rules/what-is-not-allowed 禁“转发他人流量的代理/VPN服务”（陌生人流量、转售算违规），自用相对低风险，公开分享/多人用有封号风险。自动检测看进程名和出站连接数/目标。</li>
-<li>4天续期：到期前3天解锁续期按钮，逾期暂停+3天宽限期后删数据。</li>
-<li>用户选定 UUID <code>acd75bdf-0e28-471f-b756-2d342a8f99a5</code>，节点备注名 <code>uucloud</code>。已基于 KJGX66F 打包定制版到 <code>D:\workspace\workbuddyai\2026-12-23-22-36-17\bot-hosting-vless-uucloud.zip</code>（预填 UUID、支持 <code>UUID</code> 和 <code>PUBLIC_DOMAIN</code> 环境变量、节点名带 uucloud，启动即打印直连链接）。Bot-Hosting 官方 API 前缀 <code>https://bot-hosting.net/api/v1</code>，Bearer <code>bhk_</code> key 在 <code>https://bot-hosting.net/dash/developer</code> 创建。</li>
-</ul>
 <h1 id="2026-12-23--6">2026-12-23 工作日志</h1>
 <h2 id="youtube---mendmzmest49">YouTube 视频逐字稿 + 报告（menDmZMest4，松小鼠呀《9个暴利不露脸赛道》）</h2>
 <ul>
@@ -464,7 +485,7 @@
 <h2 id="heading-3">九、总计</h2>
 <ul>
 <li>当天有日志的 agent：3/8</li>
-<li>日志总字符数：18700</li>
+<li>日志总字符数：22136</li>
 </ul>
 
   </div>
@@ -482,10 +503,10 @@
     </a>
     
     
-    <a href="/post/261222项目流/" class="post-nav-card post-nav-card--next">
+    <a href="/post/261222技术点/" class="post-nav-card post-nav-card--next">
       <div class="post-nav-card__body">
         <span class="post-nav-card__label meta-text">下一篇</span>
-        <span class="post-nav-card__title">项目流 · 2026-12-22</span>
+        <span class="post-nav-card__title">技术点 · 2026-12-22</span>
       </div>
       
       <span class="post-nav-card__arrow">&rarr;</span>

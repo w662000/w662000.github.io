@@ -4,7 +4,16 @@
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
-<link rel="stylesheet" href="/styles/main.min.css">
+
+
+<link rel="stylesheet" href="/styles/base.css">
+<link rel="stylesheet" href="/styles/layout.css">
+<link rel="stylesheet" href="/styles/components.css">
+<link rel="stylesheet" href="/styles/article.css">
+<link rel="stylesheet" href="/styles/pages.css">
+<link rel="stylesheet" href="/styles/comments.css">
+<link rel="stylesheet" href="/styles/utilities.css">
+<link rel="stylesheet" href="/styles/responsive.css">
 
 
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
@@ -35,7 +44,7 @@
 
 <meta name="description" content="wb-cn（WB 国内版） 数据源：D:\AI work\workbuddy\2026-12-23-10-49-03.workbuddy\memory\2026-12-23.md, D:\AI work\workbuddy\2026-12-23-15-37-52.workbuddy\memory\2026-12-23.md 修复 DSH 启动失败（退出码 1） -&amp;hellip;">
 <link rel="canonical" href="https://towertop.kdns.fr/post/261223技术点/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"技术点 · 2026-12-23","url":"https://towertop.kdns.fr/post/261223技术点/","description":"wb-cn（WB 国内版） 数据源：D:\\AI work\\workbuddy\\2026-12-23-10-49-03.workbuddy\\memory\\2026-12-23.md, D:\\AI work\\workbuddy\\2026-12-23-15-37-52.workbuddy\\memory\\2026-12-23.md 修复 DSH 启动失败（退出码 1） -\u0026hellip;","datePublished":"2026-12-23T22:59:39+08:00","dateModified":"2026-12-23T22:59:39+08:00","author":{"@type":"Person","name":"W662000's Blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"W662000's Blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"技术点 · 2026-12-23","url":"https://towertop.kdns.fr/post/261223技术点/","description":"wb-cn（WB 国内版） 数据源：D:\\AI work\\workbuddy\\2026-12-23-10-49-03.workbuddy\\memory\\2026-12-23.md, D:\\AI work\\workbuddy\\2026-12-23-15-37-52.workbuddy\\memory\\2026-12-23.md 修复 DSH 启动失败（退出码 1） -\u0026hellip;","datePublished":"2026-12-24T10:45:50+08:00","dateModified":"2026-12-24T10:45:50+08:00","author":{"@type":"Person","name":"W662000's Blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"W662000's Blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://towertop.kdns.fr","name":"W662000's Blog","position":1},{"@type":"ListItem","item":"https://towertop.kdns.fr/post/261223技术点/","name":"技术点 · 2026-12-23","position":2}]}</script>
 <meta property="og:title" content="技术点 · 2026-12-23">
 <meta property="og:description" content="wb-cn（WB 国内版） 数据源：D:\AI work\workbuddy\2026-12-23-10-49-03.workbuddy\memory\2026-12-23.md, D:\AI work\workbuddy\2026-12-23-15-37-52.workbuddy\memory\2026-12-23.md 修复 DSH 启动失败（退出码 1） -&amp;hellip;">
@@ -175,10 +184,10 @@
     <h1 class="article-title">技术点 · 2026-12-23</h1>
     <div class="article-meta">
       
-      <span class="article-meta__item">2026-12-23</span>
+      <span class="article-meta__item">2026-12-24</span>
       
       <span class="article-meta__sep">·</span>
-      <span class="article-meta__item">22 分钟阅读</span>
+      <span class="article-meta__item">21 分钟阅读</span>
       
     </div>
     
@@ -317,20 +326,7 @@
 <li>本机 <code>faster-whisper</code> 只在 <code>D:\hermes-agent\venv\Scripts\python.exe</code>（1.2.1 + onnxruntime + av）；<code>~/.cache/huggingface</code> 里 whisper-small 快照是 0 字节空壳，需重下（~466MB，单连接 ~150KB/s 很慢，多线程可到 ~1.7MB/s）。本次已按用户要求放弃 ASR。</li>
 </ul>
 <p>补充：应用户要求，已把英文自动翻译轨逐字稿回译成中文，存 <code>reports/赴日打工的年轻人_端传媒_中文逐字稿.txt</code>（带时间戳，非原声原句，人名音译）。中文/繁体字幕轨 <code>zh-Hans</code>/<code>zh-Hant</code> 仍 429。</p>
-<h1 id="2026-12-23">2026-12-23</h1>
-<ul>
-<li>用户申请了 Bot-Hosting.net 免费套餐（256MB RAM / 25% CPU / 512MB 盘 / 1部署 / 每4天手动续期），想部署代理节点、一键部署。</li>
-<li>调研结论：首选 GitHub <code>KJGX66F/bot-hosting-vless</code>（501 stars，Node.js 脚本拉 sing-box 1.9.3 + cloudflared 临时隧道，监听 <code>SERVER_PORT</code>，路径 <code>/vless-ws</code>）。坑：config.json 里默认 uuid 是 <code>&quot;你的uuid&quot;</code> 字符串不会自动替换；每次重启 trycloudflare 域名会变；二进制改名 <code>web</code>/<code>npm-runner</code> 规避进程名检测。可用免费域名 <code>xxx.apps.bot-hosting.cloud</code>（转发到 SERVER_PORT）做 VLESS+WS+TLS 省去 CF Worker。</li>
-<li>
-<table>
-<thead>
-<tr>
-<th>规则风险：法律条款 /legal 5.1 未直接禁个人代理，但官方文档 /docs/rules/what-is-not-allowed 禁“转发他人流量的代理/VPN服务”（陌生人流量、转售算违规），自用相对低风险，公开分享/多人用有封号风险。自动检测看进程名和出站连接数/目标。</th>
-</tr>
-</thead>
-</table>
-</li>
-</ul>
+<h1 id="2026-12-23--3">2026-12-23 工作日志</h1>
 <h2 id="clash-node-check-skill">免费节点查询（clash-node-check skill）</h2>
 <ul>
 <li>

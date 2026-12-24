@@ -4,7 +4,16 @@
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
-<link rel="stylesheet" href="/styles/main.min.css">
+
+
+<link rel="stylesheet" href="/styles/base.css">
+<link rel="stylesheet" href="/styles/layout.css">
+<link rel="stylesheet" href="/styles/components.css">
+<link rel="stylesheet" href="/styles/article.css">
+<link rel="stylesheet" href="/styles/pages.css">
+<link rel="stylesheet" href="/styles/comments.css">
+<link rel="stylesheet" href="/styles/utilities.css">
+<link rel="stylesheet" href="/styles/responsive.css">
 
 
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
@@ -35,7 +44,7 @@
 
 <meta name="description" content="wb-cn（WB 国内版） 数据源：D:\AI work\workbuddy\2026-12-23-10-49-03.workbuddy\memory\2026-12-23.md, D:\AI work\workbuddy\2026-12-23-15-37-52.workbuddy\memory\2026-12-23.md 查最新可用免费节点（clash-node-&amp;hellip;">
 <link rel="canonical" href="https://towertop.kdns.fr/post/261223项目流/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"项目流 · 2026-12-23","url":"https://towertop.kdns.fr/post/261223项目流/","description":"wb-cn（WB 国内版） 数据源：D:\\AI work\\workbuddy\\2026-12-23-10-49-03.workbuddy\\memory\\2026-12-23.md, D:\\AI work\\workbuddy\\2026-12-23-15-37-52.workbuddy\\memory\\2026-12-23.md 查最新可用免费节点（clash-node-\u0026hellip;","datePublished":"2026-12-23T22:59:39+08:00","dateModified":"2026-12-23T22:59:39+08:00","author":{"@type":"Person","name":"W662000's Blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"W662000's Blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"项目流 · 2026-12-23","url":"https://towertop.kdns.fr/post/261223项目流/","description":"wb-cn（WB 国内版） 数据源：D:\\AI work\\workbuddy\\2026-12-23-10-49-03.workbuddy\\memory\\2026-12-23.md, D:\\AI work\\workbuddy\\2026-12-23-15-37-52.workbuddy\\memory\\2026-12-23.md 查最新可用免费节点（clash-node-\u0026hellip;","datePublished":"2026-12-24T10:45:50+08:00","dateModified":"2026-12-24T10:45:50+08:00","author":{"@type":"Person","name":"W662000's Blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"W662000's Blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://towertop.kdns.fr","name":"W662000's Blog","position":1},{"@type":"ListItem","item":"https://towertop.kdns.fr/post/261223项目流/","name":"项目流 · 2026-12-23","position":2}]}</script>
 <meta property="og:title" content="项目流 · 2026-12-23">
 <meta property="og:description" content="wb-cn（WB 国内版） 数据源：D:\AI work\workbuddy\2026-12-23-10-49-03.workbuddy\memory\2026-12-23.md, D:\AI work\workbuddy\2026-12-23-15-37-52.workbuddy\memory\2026-12-23.md 查最新可用免费节点（clash-node-&amp;hellip;">
@@ -175,10 +184,10 @@
     <h1 class="article-title">项目流 · 2026-12-23</h1>
     <div class="article-meta">
       
-      <span class="article-meta__item">2026-12-23</span>
+      <span class="article-meta__item">2026-12-24</span>
       
       <span class="article-meta__sep">·</span>
-      <span class="article-meta__item">7 分钟阅读</span>
+      <span class="article-meta__item">11 分钟阅读</span>
       
     </div>
     
@@ -229,6 +238,22 @@
 <blockquote>
 <p>数据源：D:\workspace\workbuddyai\2026-10-29-16-13-56.workbuddy-ai\memory\2026-12-23.md, D:\workspace\workbuddyai\2026-12-23-15-30-31.workbuddy-ai\memory\2026-12-23.md</p>
 </blockquote>
+<h2 id="-2026-12-23"># 2026-12-23</h2>
+<ul>
+<li>用户申请了 Bot-Hosting.net 免费套餐（256MB RAM / 25% CPU / 512MB 盘 / 1部署 / 每4天手动续期），想部署代理节点、一键部署。</li>
+<li>调研结论：首选 GitHub <code>KJGX66F/bot-hosting-vless</code>（501 stars，Node.js 脚本拉 sing-box 1.9.3 + cloudflared 临时隧道，监听 <code>SERVER_PORT</code>，路径 <code>/vless-ws</code>）。坑：config.json 里默认 uuid 是 <code>&quot;你的uuid&quot;</code> 字符串不会自动替换；每次重启 trycloudflare 域名会变；二进制改名 <code>web</code>/<code>npm-runner</code> 规避进程名检测。可用免费域名 <code>xxx.apps.bot-hosting.cloud</code>（转发到 SERVER_PORT）做 VLESS+WS+TLS 省去 CF Worker。</li>
+<li>规则风险：法律条款 /legal 5.1 未直接禁个人代理，但官方文档 /docs/rules/what-is-not-allowed 禁“转发他人流量的代理/VPN服务”（陌生人流量、转售算违规），自用相对低风险，公开分享/多人用有封号风险。自动检测看进程名和出站连接数/目标。</li>
+<li>4天续期：到期前3天解锁续期按钮，逾期暂停+3天宽限期后删数据。</li>
+<li>用户选定 UUID <code>acd75bdf-0e28-471f-b756-2d342a8f99a5</code>，节点备注名 <code>uucloud</code>。已基于 KJGX66F 打包定制版到 <code>D:\workspace\workbuddyai\2026-12-23-22-36-17\bot-hosting-vless-uucloud.zip</code>（预填 UUID、支持 <code>UUID</code> 和 <code>PUBLIC_DOMAIN</code> 环境变量、节点名带 uucloud，启动即打印直连链接）。Bot-Hosting 官方 API 前缀 <code>https://bot-hosting.net/api/v1</code>，Bearer <code>bhk_</code> key 在 <code>https://bot-hosting.net/dash/developer</code> 创建。</li>
+<li>已通过官方 API 完成部署并实测连通：deployment id <code>e3bb38f6-74fc-44f1-af51-14d0b224f309</code>，名称 <code>uucloud-node</code>，节点机 <code>fi22</code>（赫尔辛基，IP 157.180.7.37，公网端口 25023），固定域名 <code>https://uucloud.apps.bot-hosting.cloud</code>（slug 别名，canonical 为 <code>ghl564xtig.apps.bot-hosting.cloud</code>），已设环境变量 <code>UUID</code> 和 <code>PUBLIC_DOMAIN</code>。<code>https://uucloud.apps.bot-hosting.cloud/vless-ws</code> 和 <code>http://157.180.7.37:25023/vless-ws</code> 均从本机外部测试返回 <code>101 Switching Protocols</code>（WS 握手成功）。trycloudflare 临时隧道域名外部测试不通/不稳，仅作附带。续期每 4 天手动一次（到期前 3 天按钮解锁）。注意 PS5.1 的 <code>Get-Content -Raw</code> 返回 PSObject 带 PSDrive 属性，转 JSON 前必须 <code>[string][IO.File]::ReadAllText(...)</code>。</li>
+<li>排障：uucloud-IP 非加密直连在 v2rayN 测延迟失败，根因是本地 Xray 26.10.10 硬限制 <code>vless without TLS or other encryption is prohibited unless the server address is a private IP or domain</code>（填域名解析到公网 IP 也拒），不是端口不通（curl 测 157.180.7.37:25023 仍 101）。用户主力用第一条 <code>uucloud</code>（<code>uucloud.apps.bot-hosting.cloud:443</code> TLS，正常），非加密直连备用可走 sing-box 客户端内核（1.14.3 支持）。v2rayN 路径 <code>D:\Program Files\v2rayN-windows-64-desktop\v2rayN-windows-64\</code>。</li>
+<li>自动续期双保险（用户选定“flankeling 加固版云端 + 本机浏览器/定时检查”）：
+<ul>
+<li>官方规则 T0（<code>bot-hosting.net/docs/guides/renew-free-subscription</code>）：手动续期在左侧「账单」<code>https://bot-hosting.net/dash/billings</code> → Renew free plan → Bot check → Renew for 4 days。剩余 ≤3 天开放（约续完 1 天后可再续），逾期停机+3天宽限期后删数据。官方明确拒绝脚本续期（<code>Automatic renewals are not allowed</code>），<code>bhk_</code> API key 不能续期。</li>
+<li>云端：新建私有仓库 <code>https://github.com/w662000/bot-hosting-auto-renew</code>（本机 gh 登录账号 <code>w662000</code>），代码来自 <code>flankeling/Auto-Renew-Bothosting-Secure</code>（SHA <code>f9f0f2e</code>），已修原版“失败也 return 0 假成功”bug（改成失败 <code>sys.exit(1)</code>），cron 改为 UTC <code>0 23,11 * * *</code>（北京每天 07:00、19:00）。待填 Secrets：<code>EMAIL</code>、</li>
+</ul>
+</li>
+</ul>
 <h2 id="youtube---mendmzmest49">YouTube 视频逐字稿 + 报告（menDmZMest4，松小鼠呀《9个暴利不露脸赛道》）</h2>
 <ul>
 <li>产出：
