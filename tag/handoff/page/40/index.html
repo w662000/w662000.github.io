@@ -4,16 +4,7 @@
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
-
-
-<link rel="stylesheet" href="/styles/base.css">
-<link rel="stylesheet" href="/styles/layout.css">
-<link rel="stylesheet" href="/styles/components.css">
-<link rel="stylesheet" href="/styles/article.css">
-<link rel="stylesheet" href="/styles/pages.css">
-<link rel="stylesheet" href="/styles/comments.css">
-<link rel="stylesheet" href="/styles/utilities.css">
-<link rel="stylesheet" href="/styles/responsive.css">
+<link rel="stylesheet" href="/styles/main.min.css">
 
 
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
@@ -188,22 +179,14 @@
     
     <article class="post-card post-card--list">
   <div class="post-card__body">
-    <a href="/post/2026-08-04-techpoint-china-stock-data-kekewater_china-stock-d/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">技术点 · china-stock-data（@kekewater/china-stock-data）用法大全</h3>
+    <a href="/post/2026-08-14-techpoint-用户级-skill-清单-v1-5-_-workbuddy_skills/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">技术点 · 用户级 Skill 清单 v1.5（~_.workbuddy_skills）</h3>
     </a>
-    <a href="/post/2026-08-04-techpoint-china-stock-data-kekewater_china-stock-d/" class="post-card__excerpt clamp-2">
-      选型项
-选定
-落选
-依据
+    <a href="/post/2026-08-14-techpoint-用户级-skill-清单-v1-5-_-workbuddy_skills/" class="post-card__excerpt clamp-2">
+      v1.5 要解决：彻底消除财富自由系列 6 个 skill 的磁盘双份，使清单与磁盘都达到 name 去重后无重复。
+选型结论：
 
-
-
-
-接口形态
-CLI 子命令（china_stock.py &amp;lt;cmd&amp;gt; &amp;lt;args&amp;gt;，16 个子命令）
-Python 库 import / 常驻服务
-Agent 侧调用只需拼一行命...
+删除顶层重复目录：fw01-wealth-freedom-definition、fw05-abando...
     </a>
     <div class="post-card__meta meta-text">
       2026-08-17
@@ -339,10 +322,10 @@ open-link 脚本在 PowerShell 下需 $env:PYTHONI...
     
     <article class="post-card post-card--list">
   <div class="post-card__body">
-    <a href="/post/2026-07-23-techpoint-hermes-windows/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">技术点 · hermes-windows</h3>
+    <a href="/post/2026-07-19-techpoint-yunnan-housing/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">技术点 · yunnan-housing</h3>
     </a>
-    <a href="/post/2026-07-23-techpoint-hermes-windows/" class="post-card__excerpt clamp-2">
+    <a href="/post/2026-07-19-techpoint-yunnan-housing/" class="post-card__excerpt clamp-2">
       选型项
 选定
 落选
@@ -351,10 +334,15 @@ open-link 脚本在 PowerShell 下需 $env:PYTHONI...
 
 
 
-运行形态
-Windows 原生进程（agent + WebUI 各跑进程）
-保留 Docker 容器
-容器停了很麻烦；原生进程下 localhost 即宿主机，三端发布链路更顺；保留 Docker 作...
+云端运行时
+Cloudflare Workers
+自建 VPS / 云函数
+免运维、免费额度足、自带 Cron Trigger（T1 实测）
+
+
+数据库
+D1（SQLite）
+KV 直存 / 外部 M...
     </a>
     <div class="post-card__meta meta-text">
       2026-08-17
