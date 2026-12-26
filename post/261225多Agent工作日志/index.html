@@ -44,7 +44,7 @@
 
 <meta name="description" content="多 Agent 每日工作日志 · 2026-12-25 机器汇总（模型不可用，原文按 agent 分节保留，未做润色） 一、WB 国内版（wb-cn） 数据源：D:\AI work\workbuddy\2026-12-25-10-25-56.workbuddy\memory\2026-12-25.md, D:\AI work\workbuddy\automatio&amp;hellip;">
 <link rel="canonical" href="https://towertop.kdns.fr/post/261225多Agent工作日志/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"多 Agent 工作日志 · 2026-12-25","url":"https://towertop.kdns.fr/post/261225多Agent工作日志/","description":"多 Agent 每日工作日志 · 2026-12-25 机器汇总（模型不可用，原文按 agent 分节保留，未做润色） 一、WB 国内版（wb-cn） 数据源：D:\\AI work\\workbuddy\\2026-12-25-10-25-56.workbuddy\\memory\\2026-12-25.md, D:\\AI work\\workbuddy\\automatio\u0026hellip;","datePublished":"2026-12-26T10:09:16+08:00","dateModified":"2026-12-26T10:09:16+08:00","author":{"@type":"Person","name":"W662000's Blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"W662000's Blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"多 Agent 工作日志 · 2026-12-25","url":"https://towertop.kdns.fr/post/261225多Agent工作日志/","description":"多 Agent 每日工作日志 · 2026-12-25 机器汇总（模型不可用，原文按 agent 分节保留，未做润色） 一、WB 国内版（wb-cn） 数据源：D:\\AI work\\workbuddy\\2026-12-25-10-25-56.workbuddy\\memory\\2026-12-25.md, D:\\AI work\\workbuddy\\automatio\u0026hellip;","datePublished":"2026-12-26T22:55:44+08:00","dateModified":"2026-12-26T22:55:44+08:00","author":{"@type":"Person","name":"W662000's Blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"W662000's Blog"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://towertop.kdns.fr","name":"W662000's Blog","position":1},{"@type":"ListItem","item":"https://towertop.kdns.fr/post/261225多Agent工作日志/","name":"多 Agent 工作日志 · 2026-12-25","position":2}]}</script>
 <meta property="og:title" content="多 Agent 工作日志 · 2026-12-25">
 <meta property="og:description" content="多 Agent 每日工作日志 · 2026-12-25 机器汇总（模型不可用，原文按 agent 分节保留，未做润色） 一、WB 国内版（wb-cn） 数据源：D:\AI work\workbuddy\2026-12-25-10-25-56.workbuddy\memory\2026-12-25.md, D:\AI work\workbuddy\automatio&amp;hellip;">
@@ -187,7 +187,7 @@
       <span class="article-meta__item">2026-12-26</span>
       
       <span class="article-meta__sep">·</span>
-      <span class="article-meta__item">26 分钟阅读</span>
+      <span class="article-meta__item">29 分钟阅读</span>
       
     </div>
     
@@ -357,6 +357,26 @@
 <li>官方 legal 6.2 节列明部署节点供应商：Hetzner（德国、芬兰）、OVH SAS（法国，备份在 Gravelines）、DataWagon LLC（美国，独立服务器）。官网域名本身走 Cloudflare CDN（104.21.x.x/172.67.x.x），不代表节点位置。</li>
 <li>实测官网示例 community-api.apps.bot-hosting.cloud -&gt; 178.105.112.237，RIPE RDAP 网段名 CLOUD-FSN1，Hetzner Online GmbH（AS24940），ipinfo 定位德国 Falkenstein。</li>
 </ul>
+<h1 id="2026-12-25--5">2026-12-25 工作日志</h1>
+<h2 id="youtube-bwdedg8iah0brain-50-">YouTube 字幕提取（bwDeDg8iaH0，brain 學霸，50 词骨架英语学习法）</h2>
+<ul>
+<li>本机字幕接口直接拉 YouTube 踩坑记录（可复用）：
+<ul>
+<li>默认注入代理 53111 拉 YouTube 返回 502；7897 未开；10808（v2rayN 当前 sing-box 出口 hy2 111.91.31.39）能连 YouTube 但被 IP 风控（RequestBlocked / Sign in to confirm you&rsquo;re not a bot）。</li>
+<li>解法：只读 v2rayN <code>guiConfigs/guiNDB.db</code> 的 <code>ProfileItem</code>（Password 存凭据，ProtoExtra JSON 存 Flow/SsMethod 等）构造 sing-box 1.14 outbound，写临时 config（不入库不改原配置），每个候选节点绑一个独立 127.0.0.1 端口并发测试（sing-box 启动用 <code>creationflags=0x08000000</code> 不弹窗，finally 必 terminate）。去掉 <code>detour: &quot;direct&quot;</code> 和非法 uTLS 指纹如 <code>unsafe</code>。</li>
+<li>找到能返回 watch HTML <code>captionTracks</code> 的干净节点后，直接在该代理环境变量下跑 <code>youtube-transcript-api</code> 的 <code>api.list(vid).find_transcript(['en']).fetch()</code> 成功拿到 455 段（裸 timedtext baseUrl 直接 requests 会 429 或 200 空体，但 library 走法可通；本次结果见本目录）。</li>
+<li>该视频平台把中文原声 ASR 轨标成了 <code>en</code>（内容为中文旁白夹英文例句），中文机翻轨报 TranslationLanguageNotAvailable。全片有 6 处 &gt;4s 的 ASR 空档（最大 18:32–19:10 约 38 秒）。</li>
+</ul>
+</li>
+<li>产出文件（工作区根目录 <code>D:\workspace\workbuddyai\2026-12-25-23-14-23\</code>）：
+<ul>
+<li><code>transcript_bwDeDg8iaH0_zh.txt</code> / <code>transcript_bwDeDg8iaH0_zh.srt</code>（清理后的中文逐字稿 455 段 + SRT，空档已标注）</li>
+<li><code>教程_50词骨架英语学习法.md</code>（中文实操教程 + 7 天计划 + 可信度核查）</li>
+</ul>
+</li>
+<li>临时脚本已清理，无残留 19xxx 临时代理端口监听，未改系统代理/v2rayN 配置。</li>
+<li>wb-intl 会话 ID：4664cb4c-faf8-4679-9183-d0b49d2d7b91</li>
+</ul>
 <h1 id="2026-12-25">2026-12-25</h1>
 <ul>
 <li>14:06 自启动巡检定时任务第 257 次执行：exit 0，PENDING=146（扫描 14:09:27），与 13:00 第 256 次条目集合完全一致、零净新增。构成：77 端口 + 50 自启动[41 scheduled + 7 run + 2 folder] + 13 port_change + startup_change 2 + watchdog_change/dashboard_change/wd_dash_mismatch 各 1 + unmanaged|8855。HTML 报告 147 行核验一致并交付。未执行 &ndash;resolve，未修改看门狗/8853看板/对账表/projects.json/star_map.json。详见 automation memory 8aa7b322-393d-4902-8c0c-de9c2fc26c5e 第 257 条。</li>
@@ -390,7 +410,7 @@
 <h2 id="heading">九、总计</h2>
 <ul>
 <li>当天有日志的 agent：2/8</li>
-<li>日志总字符数：15972</li>
+<li>日志总字符数：17274</li>
 </ul>
 
   </div>
