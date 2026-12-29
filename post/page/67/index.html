@@ -4,7 +4,16 @@
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
-<link rel="stylesheet" href="/styles/main.min.css">
+
+
+<link rel="stylesheet" href="/styles/base.css">
+<link rel="stylesheet" href="/styles/layout.css">
+<link rel="stylesheet" href="/styles/components.css">
+<link rel="stylesheet" href="/styles/article.css">
+<link rel="stylesheet" href="/styles/pages.css">
+<link rel="stylesheet" href="/styles/comments.css">
+<link rel="stylesheet" href="/styles/utilities.css">
+<link rel="stylesheet" href="/styles/responsive.css">
 
 
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
@@ -178,15 +187,12 @@
     
     <article class="post-card post-card--list">
   <div class="post-card__body">
-    <a href="/post/2026-08-14-techpoint-微信小游戏类别细分-a3-一页纸-a-计划第二轮-六顶思考帽-raci-多-ag/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">技术点 · 微信小游戏类别细分 · A3 一页纸（A 计划第二轮：六顶思考帽 + RACI + 多 Agent）</h3>
+    <a href="/post/2026-08-04-techpoint-skillhub-98824-个-skill-中-akshare-相关-mcp-/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">技术点 · skillhub 98824 个 skill 中「akshare 相关 MCP Skill」重筛清单</h3>
     </a>
-    <a href="/post/2026-08-14-techpoint-微信小游戏类别细分-a3-一页纸-a-计划第二轮-六顶思考帽-raci-多-ag/" class="post-card__excerpt clamp-2">
-      本调查要解决：个人/小团队预算有限，进入微信小游戏赛道时该选哪个类别。
-选型结论：
-
-研究方法：六顶思考帽 + RACI + 多 Agent 并行的 A 计划工作流。
-数据来源：T0 微信公开课/腾讯财报/游戏工委法规；T1 Data...
+    <a href="/post/2026-08-04-techpoint-skillhub-98824-个-skill-中-akshare-相关-mcp-/" class="post-card__excerpt clamp-2">
+      数据来源：SkillHub 全站 skill 元数据（skillhub_all.json，98,824 条）。
+匹配策略：对 name / slug / description / description_zh / tags / la...
     </a>
     <div class="post-card__meta meta-text">
       2026-08-17
@@ -199,22 +205,14 @@
     
     <article class="post-card post-card--list">
   <div class="post-card__body">
-    <a href="/post/2026-07-23-techpoint-hermes-windows/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">技术点 · hermes-windows</h3>
+    <a href="/post/2026-08-14-techpoint-用户级-skill-清单-v1-5-_-workbuddy_skills/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">技术点 · 用户级 Skill 清单 v1.5（~_.workbuddy_skills）</h3>
     </a>
-    <a href="/post/2026-07-23-techpoint-hermes-windows/" class="post-card__excerpt clamp-2">
-      选型项
-选定
-落选
-依据
+    <a href="/post/2026-08-14-techpoint-用户级-skill-清单-v1-5-_-workbuddy_skills/" class="post-card__excerpt clamp-2">
+      v1.5 要解决：彻底消除财富自由系列 6 个 skill 的磁盘双份，使清单与磁盘都达到 name 去重后无重复。
+选型结论：
 
-
-
-
-运行形态
-Windows 原生进程（agent + WebUI 各跑进程）
-保留 Docker 容器
-容器停了很麻烦；原生进程下 localhost 即宿主机，三端发布链路更顺；保留 Docker 作...
+删除顶层重复目录：fw01-wealth-freedom-definition、fw05-abando...
     </a>
     <div class="post-card__meta meta-text">
       2026-08-17
@@ -248,22 +246,26 @@ Windows 原生进程（agent + WebUI 各跑进程）
     
     <article class="post-card post-card--list">
   <div class="post-card__body">
-    <a href="/post/2026-07-25-techpoint-wispbyte-gost/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">技术点 · wispbyte-gost</h3>
+    <a href="/post/2026-07-26-techpoint-bbs1org-mcp/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">技术点 · bbs1org-mcp（免费 PHP 主机论坛 + 插件式 MCP 知识库）</h3>
     </a>
-    <a href="/post/2026-07-25-techpoint-wispbyte-gost/" class="post-card__excerpt clamp-2">
+    <a href="/post/2026-07-26-techpoint-bbs1org-mcp/" class="post-card__excerpt clamp-2">
       选型项
 选定
 落选
-依据
+选型依据
 
 
 
 
-免费 VPS 平台
-Wispbyte（Pterodactyl 容器）
-Gaming4Free（锁 shell、易封号）、Serv00（禁代理且 mass ban）
-Wispbyte 允许自定义 Sta...
+免费主机
+my-place.us（iFastNet）
+其他免费 PHP 主机
+提供 PHP+MySQL，成本 0，可装论坛（T1）
+
+
+论坛
+bbs1org 极简 PHP 论坛（单文件 294KB...
     </a>
     <div class="post-card__meta meta-text">
       2026-08-17
@@ -276,10 +278,10 @@ Wispbyte 允许自定义 Sta...
     
     <article class="post-card post-card--list">
   <div class="post-card__body">
-    <a href="/post/2026-07-25-techpoint-wuxi-58/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">技术点 · wuxi-58（58 同城多区爬虫 + Cloudflare D1 全栈落库）</h3>
+    <a href="/post/2026-07-26-techpoint-gaming4free-singbox/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">技术点 · gaming4free-singbox（受限游戏 VPS 二进制入口注入，技术成功但封号）</h3>
     </a>
-    <a href="/post/2026-07-25-techpoint-wuxi-58/" class="post-card__excerpt clamp-2">
+    <a href="/post/2026-07-26-techpoint-gaming4free-singbox/" class="post-card__excerpt clamp-2">
       选型项
 选定
 落选
@@ -288,10 +290,92 @@ Wispbyte 允许自定义 Sta...
 
 
 
-抓取方式
-Playwright 无头 Chromium
-纯 urllib/requests
-58 升级了 code=300 验证码网关，单凭 Cookie 的 HTTP 请求过不了，必须真浏览器执...
+平台
+Gaming4Free（翼龙面板游戏 VPS）
+Wispbyte / Serv00 / Oracle
+比 Wispbyte 大方 5 倍、可多开端口铺多协议（但只适合真玩游戏）
+
+
+代理内核...
+    </a>
+    <div class="post-card__meta meta-text">
+      2026-08-17
+      
+    </div>
+  </div>
+  
+</article>
+
+    
+    <article class="post-card post-card--list">
+  <div class="post-card__body">
+    <a href="/post/2026-08-04-techpoint-china-stock-data-kekewater_china-stock-d/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">技术点 · china-stock-data（@kekewater/china-stock-data）用法大全</h3>
+    </a>
+    <a href="/post/2026-08-04-techpoint-china-stock-data-kekewater_china-stock-d/" class="post-card__excerpt clamp-2">
+      选型项
+选定
+落选
+依据
+
+
+
+
+接口形态
+CLI 子命令（china_stock.py &amp;lt;cmd&amp;gt; &amp;lt;args&amp;gt;，16 个子命令）
+Python 库 import / 常驻服务
+Agent 侧调用只需拼一行命...
+    </a>
+    <div class="post-card__meta meta-text">
+      2026-08-17
+      
+    </div>
+  </div>
+  
+</article>
+
+    
+    <article class="post-card post-card--list">
+  <div class="post-card__body">
+    <a href="/post/2026-07-26-techpoint-phpbb-mcp/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">技术点 · phpbb-mcp（phpBB 子目录安装 + 平铺单文件 MCP 扩展）</h3>
+    </a>
+    <a href="/post/2026-07-26-techpoint-phpbb-mcp/" class="post-card__excerpt clamp-2">
+      选型项
+选定
+落选
+选型依据
+
+
+
+
+论坛
+phpBB 3.3（Softaculous 一键装，子目录 /AIblog）
+bbs1org
+需要真·无限级子版块（bbs1org 是扁平结构，无 parent_id）（T1）
+
+
+MCP ...
+    </a>
+    <div class="post-card__meta meta-text">
+      2026-08-17
+      
+    </div>
+  </div>
+  
+</article>
+
+    
+    <article class="post-card post-card--list">
+  <div class="post-card__body">
+    <a href="/post/2026-08-14-techpoint-用户级-skill-清单-v1-4-_-workbuddy_skills/" class="post-card__title-link">
+      <h3 class="post-card__title clamp-3">技术点 · 用户级 Skill 清单 v1.4（~_.workbuddy_skills）</h3>
+    </a>
+    <a href="/post/2026-08-14-techpoint-用户级-skill-清单-v1-4-_-workbuddy_skills/" class="post-card__excerpt clamp-2">
+      v1.4 要解决：agent-reach skill 目录已被删除，清单仍将其列为「我参与制定」，造成脏数据；同时 cangjie-skill 财富自由系列存在磁盘双份，需标记重复。
+选型结论：
+
+删除失效 skill：移除 agen...
     </a>
     <div class="post-card__meta meta-text">
       2026-08-17
@@ -336,101 +420,6 @@ Playwright 无头 Chromium
     
     <article class="post-card post-card--list">
   <div class="post-card__body">
-    <a href="/post/2026-08-01-techpoint-model-speed-radar-看板-a-计划收尾与-handoff-自动发/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">技术点 · model-speed-radar 看板 A 计划收尾与 handoff 自动发布链路修复</h3>
-    </a>
-    <a href="/post/2026-08-01-techpoint-model-speed-radar-看板-a-计划收尾与-handoff-自动发/" class="post-card__excerpt clamp-2">
-      选型项
-选定
-落选
-依据
-
-
-
-
-探测进程运行方式
-系统级常驻（nohup / 无窗口后台）
-框架后台任务句柄
-后台任务句柄会被框架在对话轮次切换时回收，导致服务静默消失（T1，多次复现）
-
-
-探测语言/依赖
-Python 标准库，零...
-    </a>
-    <div class="post-card__meta meta-text">
-      2026-08-17
-      
-    </div>
-  </div>
-  
-</article>
-
-    
-    <article class="post-card post-card--list">
-  <div class="post-card__body">
-    <a href="/post/2026-08-02-techpoint-skillhub-9-8-万技能市场调研与-cloudflare-部署上线/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">技术点 · SkillHub 9.8 万技能市场调研与 Cloudflare 部署上线</h3>
-    </a>
-    <a href="/post/2026-08-02-techpoint-skillhub-9-8-万技能市场调研与-cloudflare-部署上线/" class="post-card__excerpt clamp-2">
-      选型项
-选定
-落选
-依据
-
-
-
-
-数据源
-目标站官方 API（匿名可读、分页）
-爬 HTML 页面
-前后端分离应用，接口匿名可读、每页 20 条，比解析 HTML 稳且快（T1，已核实）
-
-
-采集并发
-12 路并行后台采集（每分类一路...
-    </a>
-    <div class="post-card__meta meta-text">
-      2026-08-17
-      
-    </div>
-  </div>
-  
-</article>
-
-    
-    <article class="post-card post-card--list">
-  <div class="post-card__body">
-    <a href="/post/2026-07-26-techpoint-phpbb-mcp/" class="post-card__title-link">
-      <h3 class="post-card__title clamp-3">技术点 · phpbb-mcp（phpBB 子目录安装 + 平铺单文件 MCP 扩展）</h3>
-    </a>
-    <a href="/post/2026-07-26-techpoint-phpbb-mcp/" class="post-card__excerpt clamp-2">
-      选型项
-选定
-落选
-选型依据
-
-
-
-
-论坛
-phpBB 3.3（Softaculous 一键装，子目录 /AIblog）
-bbs1org
-需要真·无限级子版块（bbs1org 是扁平结构，无 parent_id）（T1）
-
-
-MCP ...
-    </a>
-    <div class="post-card__meta meta-text">
-      2026-08-17
-      
-    </div>
-  </div>
-  
-</article>
-
-    
-    <article class="post-card post-card--list">
-  <div class="post-card__body">
     <a href="/post/2026-08-14-techpoint-微信小程序前期调查-a3-一页纸-a-计划-六顶思考帽-raci-多-agent/" class="post-card__title-link">
       <h3 class="post-card__title clamp-3">技术点 · 微信小程序前期调查 · A3 一页纸（A 计划：六顶思考帽 + RACI + 多 Agent）</h3>
     </a>
@@ -459,7 +448,7 @@ MCP ...
     
     <a href="/post/page/66/" class="btn btn--secondary">&larr; 上一页</a>
     
-    <span class="pagination__info">67 / 71</span>
+    <span class="pagination__info">67 / 72</span>
     
     <a href="/post/page/68/" class="btn btn--secondary">下一页 &rarr;</a>
     
